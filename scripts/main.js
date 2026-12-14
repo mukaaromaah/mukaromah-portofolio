@@ -324,7 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   const mobileToggle = document.getElementById('mobile-toggle');
   const mobileDrawer = document.getElementById('mobile-nav-drawer');
-  const mobileNavItems = document.querySelectorAll('.mobile-nav-item, .mobile-cv-btn');
+  const mobileNavItems = document.querySelectorAll('.mobile-nav-item, .mobile-cv-btn, .mobile-glass-item, .mobile-glass-drawer a');
 
   function openDrawer() {
     if (!mobileDrawer || !mobileToggle) return;
@@ -362,7 +362,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 7. ACTIVE NAVIGATION & SCROLL TRACKING
   // ==========================================================================
   const topNav = document.getElementById('top-nav');
-  const navItems = document.querySelectorAll('.nav-links .nav-item');
+  const navItems = document.querySelectorAll('.nav-links .nav-item, .nav-glass-links a');
   const trackedSections = document.querySelectorAll('main section[id]');
 
   let globalScrollProgress = 0;

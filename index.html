@@ -20,7 +20,8 @@
   <!-- Exact Oryzo.ai Architectural Typography: Inter Tight (Halyard Variable Match), Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Typography: Dream Avenue, Cormorant Garamond, Plus Jakarta Sans, Inter Tight, Inter, JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles/main.css">
 </head>
@@ -44,111 +45,377 @@
   <!-- ========================================================================
        TOP NAVIGATION BAR (Fixed, Full-Bleed, Sharp Architectural)
        ======================================================================== -->
-  <header class="top-nav" id="top-nav">
-    <div class="nav-inner">
-      <a href="#hero" class="brand-link" aria-label="Mukaromah Home">
-        <span class="brand-text">MUKAROMAH</span>
+  <!-- ========================================================================
+       TOP NAVIGATION BAR (Fixed Glassmorphic Navigation)
+       ======================================================================== -->
+  <header class="top-nav-glass fixed top-0 left-0 right-0 z-50 h-20 border-b border-white/10 bg-white/5 backdrop-blur-md" id="top-nav">
+    <div class="nav-glass-inner mx-auto flex h-full max-w-7xl items-center justify-between px-6 md:px-12">
+      <!-- Logo di kiri -->
+      <a href="#hero" class="nav-brand-text text-xl font-bold tracking-tight text-white transition hover:text-sky-300">
+        mukaromah
       </a>
 
-      <nav class="nav-links" aria-label="Main Navigation">
-        <a href="#work" class="nav-item">WORK</a>
-        <a href="#profile" class="nav-item">PROFILE</a>
-        <a href="#experience" class="nav-item">EXPERIENCE</a>
-        <a href="#recognition" class="nav-item">RECOGNITION</a>
-        <a href="#capabilities" class="nav-item">CAPABILITIES</a>
-        <a href="#contact" class="nav-item">CONTACT</a>
-      </nav>
+      <!-- Nav links & Tombol Contact pill di kanan -->
+      <div class="nav-glass-right hidden items-center gap-9 md:flex">
+        <nav aria-label="Main Navigation">
+          <ul class="nav-glass-links flex items-center gap-8 text-sm font-semibold lowercase tracking-wide text-slate-200">
+            <li>
+              <a href="#about" class="transition hover:text-white hover:drop-shadow-[0_0_12px_rgba(125,211,252,0.7)]">about</a>
+            </li>
+            <li>
+              <a href="#work" class="transition hover:text-white hover:drop-shadow-[0_0_12px_rgba(125,211,252,0.7)]">work</a>
+            </li>
+            <li>
+              <a href="#experience" class="transition hover:text-white hover:drop-shadow-[0_0_12px_rgba(125,211,252,0.7)]">experience</a>
+            </li>
+          </ul>
+        </nav>
 
-      <div class="nav-actions">
-        <a href="assets/aistudio/CV_Mukaromah_OIA_f28ce201.pdf" target="_blank" rel="noopener noreferrer" download="CV_Mukaromah_OIA.pdf" class="btn btn-nav">
-          <span>CV [PDF]</span>
+        <a href="#contact" class="btn-contact-pill rounded-full border border-sky-300/40 bg-white/5 px-5 py-2 text-sm font-semibold text-white shadow-[0_0_18px_rgba(56,189,248,0.25)] transition hover:-translate-y-0.5 hover:border-sky-300/80 hover:bg-sky-400/15 hover:shadow-[0_0_26px_rgba(56,189,248,0.45)]">
+          Contact
         </a>
-        <button type="button" class="mobile-menu-btn" id="mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle Navigation Menu">
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </button>
       </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        type="button"
+        id="mobile-toggle"
+        aria-label="Toggle Menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        class="mobile-nav-toggle-btn flex flex-col items-end justify-center gap-1.5 p-2 text-white md:hidden"
+      >
+        <span class="block h-0.5 w-6 rounded-full bg-white"></span>
+        <span class="block h-0.5 w-4 rounded-full bg-white"></span>
+        <span class="block h-0.5 w-5 rounded-full bg-white"></span>
+      </button>
     </div>
 
-    <!-- Mobile Drawer -->
-    <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
-      <div class="mobile-nav-links">
-        <a href="#work" class="mobile-nav-item">01 // WORK</a>
-        <a href="#profile" class="mobile-nav-item">02 // PROFILE</a>
-        <a href="#experience" class="mobile-nav-item">03 // EXPERIENCE</a>
-        <a href="#recognition" class="mobile-nav-item">04 // RECOGNITION</a>
-        <a href="#capabilities" class="mobile-nav-item">05 // CAPABILITIES</a>
-        <a href="#contact" class="mobile-nav-item">06 // CONTACT</a>
-        <a href="assets/aistudio/CV_Mukaromah_OIA_f28ce201.pdf" target="_blank" rel="noopener noreferrer" download="CV_Mukaromah_OIA.pdf" class="btn btn-primary mobile-cv-btn">
-          DOWNLOAD CV [PDF] ↗
-        </a>
-      </div>
+    <!-- Mobile Dropdown Menu -->
+    <div class="mobile-glass-drawer border-b border-white/10 bg-[#050816]/95 px-6 py-6 backdrop-blur-xl md:hidden" id="mobile-nav-drawer" aria-hidden="true">
+      <ul class="flex flex-col gap-4 text-base font-medium lowercase text-slate-200">
+        <li>
+          <a href="#about" class="mobile-glass-item transition hover:text-sky-300">about</a>
+        </li>
+        <li>
+          <a href="#work" class="mobile-glass-item transition hover:text-sky-300">work</a>
+        </li>
+        <li>
+          <a href="#experience" class="mobile-glass-item transition hover:text-sky-300">experience</a>
+        </li>
+        <li class="pt-2">
+          <a href="#contact" class="btn-contact-pill inline-block mobile-glass-item rounded-full border border-sky-300/40 bg-white/5 px-5 py-2 text-sm font-semibold text-white shadow-[0_0_18px_rgba(56,189,248,0.25)]">
+            Contact
+          </a>
+        </li>
+      </ul>
     </div>
   </header>
 
   <main id="main-content">
     <!-- ======================================================================
-         SECTION 01: HERO (Full-Viewport 100svh, 12-Column Asymmetric Grid)
+         SECTION 01: HERO (AI Studio Cinematic Editorial × Cosmic Backdrop)
          ====================================================================== -->
-    <section class="section hero-section" id="hero" aria-label="Hero Overview">
-      <div class="hero-content">
-        <!-- Main Display Title (Columns 1–12) -->
-        <div class="hero-title-block">
-          <h1 class="hero-display-title">
-            BUILT FOR WEB.<br>
-            ENGINEERED FOR THE FIELD.
-          </h1>
-          <p class="hero-statement">
-            From landfill methane telemetry to cross-border robotics in Japan and Malaysia. Mukaromah builds software, embedded systems, and research workflows that work in the real world.
-          </p>
-        </div>
-
-        <!-- Lower Section: Left Specs & Right Actions -->
-        <div class="hero-lower-grid">
-          <!-- Lower-Left Editorial Panel (Sharp Rectangular Portrait + Hard Facts) -->
-          <div class="hero-editorial-panel">
-            <div class="hero-portrait-frame">
-              <img
-                src="assets/portrait.jpg"
-                alt="Mukaromah"
-                class="hero-portrait-img"
-                width="88"
-                height="110"
-                loading="eager"
-              >
-            </div>
-            <div class="hero-spec-rows">
-              <div class="spec-row">
-                <span class="spec-label">INSTITUTION</span>
-                <span class="spec-value">Universitas Negeri Malang — S1 Informatics Engineering</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-label">STANDING</span>
-                <span class="spec-value highlight">3.94 / 4.00 Cumulative GPA (2024 – Present)</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-label">CURRENT ROLES</span>
-                <span class="spec-value">General Secretary @ DRT · Instructor @ New Primagama</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-label">GLOBAL TRACK</span>
-                <span class="spec-value">Kagoshima KOSEN (Japan) · UiTM (Malaysia)</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Lower-Right Actions -->
-          <div class="hero-actions-panel">
-            <a href="#work" class="btn btn-primary">
-              <span>VIEW SELECTED WORK ↓</span>
-            </a>
-            <a href="assets/aistudio/CV_Mukaromah_OIA_f28ce201.pdf" target="_blank" rel="noopener noreferrer" download="CV_Mukaromah_OIA.pdf" class="btn btn-secondary">
-              <span>DOWNLOAD CV (PDF) ↗</span>
-            </a>
-          </div>
-        </div>
+    <div class="hero-wrapper-cosmic relative min-h-screen w-full overflow-hidden bg-[#050816] text-white selection:bg-sky-500/30 selection:text-sky-200">
+      <!-- Cosmic Starry Night & Clouds Backdrop -->
+      <div class="hero-cosmic-backdrop pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+        <img
+          src="/assets/aistudio/Screenshot_2026-10-28_214151.png_581fd1b1_2fd632d7.jpg"
+          alt=""
+          class="h-full w-full object-cover object-bottom opacity-60"
+          loading="eager"
+        >
+        <div class="hero-cosmic-overlay absolute inset-0 bg-gradient-to-b from-[#050816]/60 via-[#050816]/20 to-[#050816]"></div>
       </div>
-    </section>
+
+      <!-- Hero 2-Column Grid -->
+      <section
+        id="hero"
+        class="hero-content-container relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-6 pt-24 pb-0 md:px-12"
+        aria-label="Hero Overview"
+      >
+        <div class="hero-grid-split grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <!-- KOLOM KIRI -->
+          <div class="hero-left-editorial z-20 flex flex-col items-start py-8 lg:col-span-7">
+            <!-- Badge kecil monospace -->
+            <div class="hero-mono-badge mb-5 inline-flex items-center gap-2.5 rounded-full border border-sky-300/25 bg-white/5 px-4 py-1.5 font-mono text-xs font-medium tracking-wider text-slate-200 shadow-[0_0_20px_rgba(56,189,248,0.12)] backdrop-blur-md">
+              <span class="badge-dot h-2 w-2 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8]" aria-hidden="true"></span>
+              <span>Hi, I am Mukaromah</span>
+            </div>
+
+            <!-- Heading utama serif elegan (Dream Avenue) dengan efek text-gradient -->
+            <h1 class="hero-dream-title font-dream mb-6 bg-gradient-to-r from-white via-slate-100 to-sky-300 bg-clip-text text-5xl leading-[0.98] font-normal tracking-tight text-transparent drop-shadow-[0_0_25px_rgba(125,211,252,0.35)] sm:text-6xl xl:text-7xl">
+              Data Engineer &amp;<br>Researcher
+            </h1>
+
+            <!-- Paragraf deskripsi text-slate-300 -->
+            <p class="hero-desc-lead mb-9 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Informatics Engineering student at Universitas Negeri Malang,
+              crafting thoughtful web architectures, IoT &amp; autonomous
+              robotics research, organizational governance, and cross-border
+              academic collaboration.
+            </p>
+
+            <!-- 2 Tombol CTA -->
+            <div class="hero-cta-row flex flex-wrap items-center gap-4">
+              <!-- CTA 1: Explore Projects (Solid Cyan/Indigo Glow) -->
+              <a
+                href="#work"
+                class="btn-cta-explore inline-flex items-center gap-2.5 rounded-full border border-cyan-200/40 bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_0_28px_rgba(6,182,212,0.45)] transition hover:-translate-y-0.5 hover:shadow-[0_0_38px_rgba(56,189,248,0.7)]"
+              >
+                <span>Explore Projects</span>
+                <svg
+                  class="h-4 w-4"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                  style="width: 16px; height: 16px;"
+                >
+                  <path
+                    d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+
+              <!-- CTA 2: Download CV (Glass Outline) -->
+              <a
+                href="/assets/aistudio/CV_Mukaromah_OIA_f28ce201.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                download="CV_Mukaromah_OIA.pdf"
+                class="btn-cta-cv inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-semibold text-slate-200 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-sky-300/60 hover:bg-white/10 hover:text-white hover:shadow-[0_0_22px_rgba(125,211,252,0.25)]"
+              >
+                <svg
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  aria-hidden="true"
+                  style="width: 16px; height: 16px;"
+                >
+                  <path
+                    d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <polyline
+                    points="7 10 12 15 17 10"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <line
+                    x1="12"
+                    y1="15"
+                    x2="12"
+                    y2="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>Download CV</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN: Area gambar potret, glow biru lembut di belakang bulan, animasi satelit, & bottom gradient overlay -->
+          <div class="hero-right-visual relative flex items-end justify-center lg:col-span-5">
+            <div class="hero-visual-card-wrap relative flex min-h-[480px] w-full max-w-[520px] items-end justify-center sm:min-h-[580px]">
+              <!-- Efek Glow Biru Lembut di Belakang Bulan -->
+              <div
+                aria-hidden="true"
+                class="glow-orb-center pointer-events-none absolute top-[12%] left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-sky-400/35 blur-[64px] sm:h-96 sm:w-96"
+              ></div>
+              <div
+                aria-hidden="true"
+                class="glow-orb-right pointer-events-none absolute -top-6 right-4 h-72 w-52 rotate-[30deg] rounded-full bg-blue-500/30 blur-[48px]"
+              ></div>
+
+              <!-- Ikon/Gambar Satelit dengan Animasi Floating Halus (CSS Keyframes) -->
+              <div
+                aria-hidden="true"
+                class="hero-satellite-float animate-satellite-float pointer-events-none absolute top-[5%] left-[14%] z-30 w-28 drop-shadow-[0_8px_22px_rgba(56,189,248,0.5)] sm:w-36"
+              >
+                <svg
+                  viewBox="0 0 160 110"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-auto w-full"
+                  style="width: 100%; height: auto; display: block;"
+                >
+                  <g transform="rotate(28 80 55)">
+                    <rect
+                      x="6"
+                      y="44"
+                      width="52"
+                      height="20"
+                      rx="2"
+                      fill="#1E3A5F"
+                      stroke="#7DD3FC"
+                      stroke-width="1.2"
+                    />
+                    <line
+                      x1="19"
+                      y1="44"
+                      x2="19"
+                      y2="64"
+                      stroke="#38BDF8"
+                      stroke-width="0.8"
+                      stroke-opacity="0.7"
+                    />
+                    <line
+                      x1="32"
+                      y1="44"
+                      x2="32"
+                      y2="64"
+                      stroke="#38BDF8"
+                      stroke-width="0.8"
+                      stroke-opacity="0.7"
+                    />
+                    <line
+                      x1="45"
+                      y1="44"
+                      x2="45"
+                      y2="64"
+                      stroke="#38BDF8"
+                      stroke-width="0.8"
+                      stroke-opacity="0.7"
+                    />
+                    <line
+                      x1="6"
+                      y1="54"
+                      x2="58"
+                      y2="54"
+                      stroke="#38BDF8"
+                      stroke-width="0.8"
+                      stroke-opacity="0.7"
+                    />
+                    <rect
+                      x="102"
+                      y="44"
+                      width="52"
+                      height="20"
+                      rx="2"
+                      fill="#1E3A5F"
+                      stroke="#7DD3FC"
+                      stroke-width="1.2"
+                    />
+                    <line
+                      x1="115"
+                      y1="44"
+                      x2="115"
+                      y2="64"
+                      stroke="#38BDF8"
+                      stroke-width="0.8"
+                      stroke-opacity="0.7"
+                    />
+                    <line
+                      x1="128"
+                      y1="44"
+                      x2="128"
+                      y2="64"
+                      stroke="#38BDF8"
+                      stroke-width="0.8"
+                      stroke-opacity="0.7"
+                    />
+                    <line
+                      x1="141"
+                      y1="44"
+                      x2="141"
+                      y2="64"
+                      stroke="#38BDF8"
+                      stroke-width="0.8"
+                      stroke-opacity="0.7"
+                    />
+                    <line
+                      x1="102"
+                      y1="54"
+                      x2="154"
+                      y2="54"
+                      stroke="#38BDF8"
+                      stroke-width="0.8"
+                      stroke-opacity="0.7"
+                    />
+                    <line
+                      x1="58"
+                      y1="54"
+                      x2="66"
+                      y2="54"
+                      stroke="#CBD5E1"
+                      stroke-width="2.2"
+                    />
+                    <line
+                      x1="94"
+                      y1="54"
+                      x2="102"
+                      y2="54"
+                      stroke="#CBD5E1"
+                      stroke-width="2.2"
+                    />
+                    <rect
+                      x="65"
+                      y="40"
+                      width="30"
+                      height="28"
+                      rx="5"
+                      fill="#E2E8F0"
+                      stroke="#94A3B8"
+                      stroke-width="1.4"
+                    />
+                    <rect
+                      x="70"
+                      y="45"
+                      width="20"
+                      height="18"
+                      rx="3"
+                      fill="#94A3B8"
+                    />
+                    <ellipse
+                      cx="80"
+                      cy="34"
+                      rx="10"
+                      ry="4.5"
+                      fill="#F8FAFC"
+                      stroke="#64748B"
+                      stroke-width="1.2"
+                    />
+                    <line
+                      x1="80"
+                      y1="34"
+                      x2="80"
+                      y2="25"
+                      stroke="#38BDF8"
+                      stroke-width="1.5"
+                    />
+                    <circle cx="80" cy="24" r="2.5" fill="#38BDF8" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Area Gambar Potret & Bulan -->
+              <div class="hero-portrait-stage relative z-20 h-[480px] w-full overflow-hidden rounded-t-3xl sm:h-[580px]">
+                <img
+                  src="/assets/aistudio/Screenshot_2026-10-28_214151_40cc9f5b.png"
+                  alt="Mukaromah — Data Engineer &amp; Researcher"
+                  class="hero-portrait-moon-img pointer-events-none absolute -top-[14%] -left-[127%] h-[115%] w-auto max-w-none select-none object-cover"
+                  loading="eager"
+                >
+
+                <!-- Bottom Gradient Overlay agar bagian bawah foto menyatu halus dengan halaman -->
+                <div
+                  aria-hidden="true"
+                  class="hero-portrait-bottom-gradient pointer-events-none absolute inset-0 z-30 bg-gradient-to-t from-[#050816] via-transparent to-transparent"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <!-- SECTION DIVIDER -->
     <div class="section-divider-line" aria-hidden="true"></div>
@@ -440,7 +707,8 @@
     <!-- ======================================================================
          SECTION 03: PROFILE, EDUCATION & INTERNATIONAL EXPOSURE
          ====================================================================== -->
-    <section class="section profile-section" id="profile" aria-label="Profile and Global Exposure">
+    <section class="section profile-section" id="about" aria-label="Profile and Global Exposure">
+      <span id="profile" style="position: absolute; top: -80px; visibility: hidden;"></span>
       <div class="asymmetric-grid">
         <!-- Left Column -->
         <div class="col-left">

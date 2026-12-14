@@ -8,3 +8,7 @@ node_modules/
 .aistudio/
 .DS_Store
 Thumbs.db
+dist/
+
+# Raw source materials (CV, certificates, private photos) — never deploy
+bahan/
