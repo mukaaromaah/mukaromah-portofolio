@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#101D3A"/>
+      <stop offset="100%" stop-color="#344F80"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgA)"/>
+  <circle cx="400" cy="260" r="90" fill="none" stroke="#C9DDF9" stroke-opacity="0.25" stroke-width="1.5"/>
+  <path d="M240 440 Q400 350 560 440" fill="none" stroke="#C9DDF9" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="400" y="305" font-family="'Plus Jakarta Sans', sans-serif" font-size="18" fill="#F4F7FC" text-anchor="middle" font-weight="600">Cover Photo Placeholder</text>
+  <text x="400" y="335" font-family="'JetBrains Mono', monospace" font-size="12" fill="#C9DDF9" fill-opacity="0.7" text-anchor="middle">Replace with assets/about-cover.jpg</text>
+</svg>

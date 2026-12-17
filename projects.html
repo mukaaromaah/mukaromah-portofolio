@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Mukaromah</title>
+  <meta name="description" content="Selected projects by Mukaromah across full-stack web development, applied AI, multi-sensor IoT systems, and academic research.">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23101D3A'/><path d='M30 65 L50 30 L70 65 L58 65 L50 48 L42 65 Z' fill='%23C9DDF9'/></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="subpage-body">
+  <!-- Minimalist Top Navbar -->
+  <nav class="top-navbar" id="top-navbar" aria-label="Main Navigation">
+    <a href="index.html#home" class="nav-brand">Mukaromah</a>
+    <button class="burger-btn" id="burger-btn" aria-expanded="false" aria-controls="fullscreen-menu" aria-label="Open menu">
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+    </button>
+  </nav>
+
+  <!-- Fixed Back Button -->
+  <a href="index.html#projects" class="back-btn" aria-label="Back to home projects section" title="Back to Home">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </a>
+
+  <!-- Full-Screen Circular Clip-Path Menu Overlay -->
+  <div class="fullscreen-menu" id="fullscreen-menu" aria-hidden="true">
+    <div class="menu-inner">
+      <span class="menu-heading" style="--delay: 0ms">Menu</span>
+      <ul class="menu-links">
+        <li style="--delay: 100ms"><a href="index.html#home" class="menu-link">Home</a></li>
+        <li style="--delay: 200ms"><a href="about.html" class="menu-link">About</a></li>
+        <li style="--delay: 300ms"><a href="projects.html" class="menu-link">Projects</a></li>
+        <li style="--delay: 400ms"><a href="index.html#contact" class="menu-link">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main class="subpage-main">
+    <!-- 1. SUBPAGE HERO -->
+    <section class="fp-section fp-split subhero-section" aria-label="Projects Hero">
+      <div class="split-stage">
+        <div class="split-visual subhero-zoom">
+          <div class="split-image-box">
+            <img
+              src="assets/projects/synqra.png"
+              alt="SYNQRA dashboard preview"
+              loading="eager"
+            >
+          </div>
+        </div>
+
+        <div class="split-copy">
+          <h1 class="split-title">My Projects</h1>
+          <div class="stagger-bars" data-anim="bars">
+            <span class="bar-line bar-top"></span>
+            <span class="bar-line bar-bottom"></span>
+          </div>
+          <p class="split-desc">
+            A curated collection of software, AI, IoT, and research projects I have built and contributed to.
+          </p>
+          <div class="split-cta">
+            <button type="button" class="btn-pill btn-primary" id="scroll-down-btn">Scroll Down</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HIGHLIGHT PROJECT (SYNQRA) -->
+    <section class="sub-section" id="highlight-project">
+      <div class="sub-container">
+        <div class="sub-heading-wrap" data-anim="fade-left">
+          <div class="stagger-bars bars-long" data-anim="bars">
+            <span class="bar-line bar-top"></span>
+            <span class="bar-line bar-bottom"></span>
+          </div>
+          <h2 class="sub-section-title">Highlight</h2>
+        </div>
+
+        <div class="highlight-grid">
+          <div class="collage-box" aria-label="SYNQRA screenshots">
+            <div class="collage-item collage-hl-main" data-anim="zoom-in" data-delay="100">
+              <img src="assets/projects/synqra.png" alt="SYNQRA main dashboard view" loading="lazy">
+            </div>
+            <div class="collage-item collage-hl-top" data-anim="zoom-in" data-delay="250">
+              <img src="assets/projects/synqra-2.png" alt="Tanya SYNQRA AI grounded Q&amp;A view" loading="lazy">
+            </div>
+            <div class="collage-item collage-hl-bottom" data-anim="zoom-in" data-delay="400">
+              <img src="assets/projects/synqra-3.png" alt="SYNQRA Knowledge Graph asset map view" loading="lazy">
+            </div>
+          </div>
+
+          <div class="highlight-copy" data-anim="fade-right" data-delay="200">
+            <span class="hl-badge">IKMS 2026 Poster Winner · PT Pertamina Patra Niaga</span>
+            <h3 class="hl-title">SYNQRA</h3>
+            <p class="hl-desc">
+              AI-powered industrial knowledge management platform built with Next.js, TypeScript, Tailwind CSS, Supabase, and Google Gemini API for the Unit 11 CDU Kilang RU VI Balongan case study. Features Lapor Cepat (text and audio extraction), AI Vision nameplate scanning, an asset Knowledge Graph, and the evidence-grounded Tanya SYNQRA assistant.
+            </p>
+            <div class="hl-actions">
+              <button type="button" class="btn-pill btn-primary open-project-modal" data-project-id="synqra">More</button>
+              <a href="https://synqra-iota.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-secondary">Preview</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OTHER NOTEWORTHY PROJECTS (Category Tabs + Hover-Reveal Cards) -->
+    <section class="sub-section sub-section-ivory" id="other-projects">
+      <div class="sub-container">
+        <div class="sub-heading-wrap" data-anim="fade-left">
+          <div class="stagger-bars bars-long" data-anim="bars">
+            <span class="bar-line bar-top"></span>
+            <span class="bar-line bar-bottom"></span>
+          </div>
+          <h2 class="sub-section-title">Other Note Worthy Projects</h2>
+        </div>
+
+        <div class="cat-tabs" id="project-cat-tabs" role="tablist" aria-label="Filter project categories">
+          <button type="button" class="cat-tab active" data-cat="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="cat-tab" data-cat="web" role="tab" aria-selected="false">Web Development</button>
+          <button type="button" class="cat-tab" data-cat="ai-iot" role="tab" aria-selected="false">AI &amp; IoT</button>
+          <button type="button" class="cat-tab" data-cat="research" role="tab" aria-selected="false">Research</button>
+        </div>
+
+        <div class="hover-cards-grid" id="hover-cards-grid">
+          <!-- Populated cleanly via projects.js -->
+        </div>
+
+        <!-- Archive Toggle -->
+        <div class="center-action archive-cta">
+          <button type="button" class="btn-pill btn-primary" id="toggle-archive-btn" aria-expanded="false">
+            View In Archive
+          </button>
+        </div>
+
+        <!-- Clean Archive Table (hidden by default) -->
+        <div class="archive-table-wrap" id="archive-table-wrap" hidden>
+          <table class="archive-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Title</th>
+                <th>Domain</th>
+                <th>Technology</th>
+              </tr>
+            </thead>
+            <tbody id="archive-table-body">
+              <!-- Populated via projects.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sub-footer">
+    <div class="sub-container footer-row">
+      <span>© <span id="current-year">2026</span> Mukaromah</span>
+      <span>mukaromah.my.id</span>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <dialog id="project-modal" class="project-modal" aria-labelledby="modal-project-title" closedby="any">
+    <div class="modal-surface">
+      <header class="modal-header">
+        <span class="modal-kicker" id="modal-project-category">Project</span>
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close modal">✕</button>
+      </header>
+      <div class="modal-body">
+        <h3 class="modal-title" id="modal-project-title">Project Title</h3>
+        <p class="modal-subtitle" id="modal-project-subtitle">Subtitle</p>
+        <p class="modal-desc" id="modal-project-desc"></p>
+        <h4 class="modal-h">Key Contributions</h4>
+        <ul class="modal-list" id="modal-project-highlights"></ul>
+        <div class="modal-tags" id="modal-project-tags"></div>
+        <div class="modal-actions-row">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-pill btn-primary" id="modal-live-link" hidden>Visit Live Site</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="scripts/main.js"></script>
+  <script src="scripts/projects.js"></script>
+</body>
+</html>

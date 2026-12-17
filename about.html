@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Mukaromah</title>
+  <meta name="description" content="About Mukaromah: Informatics Engineering undergraduate at Universitas Negeri Malang, skills, research experience, international programs, and achievements.">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23101D3A'/><path d='M30 65 L50 30 L70 65 L58 65 L50 48 L42 65 Z' fill='%23C9DDF9'/></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="subpage-body">
+  <!-- Minimalist Top Navbar -->
+  <nav class="top-navbar" id="top-navbar" aria-label="Main Navigation">
+    <a href="index.html#home" class="nav-brand">Mukaromah</a>
+    <button class="burger-btn" id="burger-btn" aria-expanded="false" aria-controls="fullscreen-menu" aria-label="Open menu">
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+    </button>
+  </nav>
+
+  <!-- Fixed Back Button (alvalens-style) -->
+  <a href="index.html#about" class="back-btn" aria-label="Back to home about section" title="Back to Home">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </a>
+
+  <!-- Full-Screen Circular Clip-Path Menu Overlay -->
+  <div class="fullscreen-menu" id="fullscreen-menu" aria-hidden="true">
+    <div class="menu-inner">
+      <span class="menu-heading" style="--delay: 0ms">Menu</span>
+      <ul class="menu-links">
+        <li style="--delay: 100ms"><a href="index.html#home" class="menu-link">Home</a></li>
+        <li style="--delay: 200ms"><a href="about.html" class="menu-link">About</a></li>
+        <li style="--delay: 300ms"><a href="projects.html" class="menu-link">Projects</a></li>
+        <li style="--delay: 400ms"><a href="index.html#contact" class="menu-link">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main class="subpage-main">
+    <!-- 1. SUBPAGE HERO -->
+    <section class="fp-section fp-split subhero-section" aria-label="About Hero">
+      <div class="split-stage">
+        <div class="split-visual subhero-zoom">
+          <div class="split-image-box">
+            <img
+              src="assets/about-cover.jpg"
+              alt="Mukaromah with SYNQRA Best Poster award at IKMS 2026"
+              class="about-cover-img"
+              loading="eager"
+            >
+          </div>
+        </div>
+
+        <div class="split-copy">
+          <h1 class="split-title">About Me</h1>
+          <div class="stagger-bars" data-anim="bars">
+            <span class="bar-line bar-top"></span>
+            <span class="bar-line bar-bottom"></span>
+          </div>
+          <p class="split-desc">
+            A closer look at my academic background, research work, and technical journey.
+          </p>
+          <div class="split-cta">
+            <button type="button" class="btn-pill btn-primary" id="scroll-down-btn">Scroll Down</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. WHO AM I (3-Image Collage + Bio) -->
+    <section class="sub-section" id="who-am-i">
+      <div class="sub-container">
+        <div class="sub-heading-wrap" data-anim="fade-left">
+          <div class="stagger-bars bars-long" data-anim="bars">
+            <span class="bar-line bar-top"></span>
+            <span class="bar-line bar-bottom"></span>
+          </div>
+          <h2 class="sub-section-title">Who Am I?</h2>
+        </div>
+
+        <div class="whoami-grid">
+          <!-- 3-Image Collage -->
+          <div class="collage-box" aria-label="Photo collage">
+            <div class="collage-item collage-main" data-anim="zoom-in" data-delay="100">
+              <img src="assets/portrait.jpg" alt="Mukaromah portrait" loading="lazy">
+            </div>
+            <div class="collage-item collage-top-right" data-anim="zoom-in" data-delay="250">
+              <img src="assets/about-cover.jpg" alt="Mukaromah at IKMS 2026 Best Poster showcase" class="about-cover-img" loading="lazy">
+            </div>
+            <div class="collage-item collage-bottom-right" data-anim="zoom-in" data-delay="400">
+              <img src="assets/projects/synqra.png" alt="SYNQRA platform overview" loading="lazy">
+            </div>
+          </div>
+
+          <!-- Narrative -->
+          <div class="whoami-copy" data-anim="fade-right" data-delay="200">
+            <h3 class="whoami-name">Mukaromah</h3>
+            <p class="whoami-text">
+              I am an Informatics Engineering undergraduate at <strong>Universitas Negeri Malang</strong> (2024 to present, GPA <strong>3.94 / 4.00</strong>). My technical focus spans <strong>Web Development</strong>, <strong>Artificial Intelligence (AI)</strong>, <strong>Internet of Things (IoT)</strong>, and <strong>Data Analysis</strong>.
+            </p>
+            <p class="whoami-text">
+              Outside coursework, I work as a Web Administrator Intern at the Office of International Affairs (OIA) UM, assist on multi-sensor landfill telemetry and computer vision research, serve as Secretary General of Dewantara Research Team, and teach programming to students.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE SKILLS & EXPERTISE -->
+    <section class="sub-section sub-section-ivory" id="skills-expertise">
+      <div class="sub-container">
+        <div class="skills-intro" data-anim="fade-up">
+          <h2 class="skills-heading">Skills &amp; Expertise</h2>
+          <p class="skills-sub">Select a domain below to inspect the specific languages, frameworks, and tools I work with.</p>
+        </div>
+
+        <div class="skill-cards-grid" id="skill-category-cards">
+          <!-- Populated cleanly via JS -->
+        </div>
+
+        <div class="skill-detail-panel" id="skill-detail-panel" aria-live="polite">
+          <!-- Technology Stack & Tools populated on selection -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXPERIENCE TIMELINE (Center-Line Alternating) -->
+    <section class="sub-section" id="experience-timeline">
+      <div class="sub-container">
+        <div class="sub-heading-wrap" data-anim="fade-left">
+          <div class="stagger-bars bars-long" data-anim="bars">
+            <span class="bar-line bar-top"></span>
+            <span class="bar-line bar-bottom"></span>
+          </div>
+          <h2 class="sub-section-title">Experience</h2>
+        </div>
+
+        <div class="timeline-wrapper">
+          <div class="timeline-spine" aria-hidden="true"></div>
+          <div class="timeline-entries" id="timeline-entries">
+            <!-- Populated via about.js -->
+          </div>
+          <div class="timeline-fade" id="timeline-fade" aria-hidden="true"></div>
+        </div>
+
+        <div class="center-action">
+          <button type="button" class="btn-pill btn-primary" id="toggle-exp-btn">
+            View More Experience
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EDUCATION, GLOBAL PROGRAMS & ACHIEVEMENTS -->
+    <section class="sub-section sub-section-ivory" id="education-achievements">
+      <div class="sub-container">
+        <div class="edu-header" data-anim="fade-up">
+          <h2 class="skills-heading">Education &amp; Recognition</h2>
+          <p class="skills-sub">Academic foundation, IEEE publication, international immersion, and verified awards.</p>
+        </div>
+
+        <div class="edu-ach-grid">
+          <!-- Left: Education & Global Exposure -->
+          <div class="edu-column" data-anim="fade-left" data-delay="100">
+            <div class="edu-period-tag">2024 - Present</div>
+            <h3 class="edu-school">Universitas Negeri Malang</h3>
+            <p class="edu-degree">B.Sc. Informatics Engineering · GPA 3.94 / 4.00</p>
+
+            <p class="edu-coursework">
+              <strong>Relevant Coursework:</strong> Software Engineering, Web Programming, Intelligent Systems, Data Science, Databases, Information Systems, Human-Computer Interaction, Occupational Health &amp; Safety (K3).
+            </p>
+
+            <!-- Publication & International Cards -->
+            <div class="global-cards">
+              <div class="global-card">
+                <span class="global-year">2025 · IEEE ISMEE</span>
+                <h4>Co-Author &amp; Presenter, The 5th ISMEE (UPI)</h4>
+                <p>Published <em>"Effectiveness of a Multi-Sensor System for Methane and Air Quality Monitoring in Supit Urang Landfill"</em>.</p>
+                <a href="https://doi.org/10.1109/ISMEE68179.2025.11473224" target="_blank" rel="noopener noreferrer" class="doi-link">DOI: 10.1109/ISMEE68179.2025.11473224</a>
+              </div>
+
+              <div class="global-card">
+                <span class="global-year">2026 · Japan</span>
+                <h4>UM-GIE Short-Term KOSEN Immersion</h4>
+                <p>Kagoshima KOSEN, Japan. Technical classes, lab visits, and industry visit to Toyota Body Research and Development.</p>
+              </div>
+
+              <div class="global-card">
+                <span class="global-year">2025 · Malaysia</span>
+                <h4>Global Project-Based Learning (GPBL)</h4>
+                <p>Universiti Teknologi MARA (UiTM), Malaysia. Built an autonomous PID line-following LEGO EV3 robot with international peers.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 10 Verified Achievements -->
+          <div class="ach-column" data-anim="fade-right" data-delay="150">
+            <h3 class="ach-heading">Achievements (2024 - 2026)</h3>
+            <div class="ach-cards-wrap">
+              <div class="ach-cards" id="ach-cards">
+                <!-- Populated via about.js -->
+              </div>
+              <div class="ach-fade" id="ach-fade" aria-hidden="true"></div>
+            </div>
+            <div class="center-action">
+              <button type="button" class="btn-pill btn-secondary-dark" id="toggle-ach-btn">
+                Show 4 More
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CLOSING WORD-BLUR QUOTE -->
+    <section class="quote-section" id="quote-section" aria-label="Closing Quote">
+      <div class="sub-container quote-inner">
+        <p class="quote-primary" id="quote-line-1"></p>
+        <p class="quote-secondary" id="quote-line-2"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sub-footer">
+    <div class="sub-container footer-row">
+      <span>© <span id="current-year">2026</span> Mukaromah</span>
+      <span>mukaromah.my.id</span>
+    </div>
+  </footer>
+
+  <script src="scripts/main.js"></script>
+  <script src="scripts/about.js"></script>
+</body>
+</html>
