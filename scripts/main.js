@@ -219,11 +219,47 @@
   function initDrift() {
     $$('[data-drift]').forEach((strip) => {
       const track = $('.bend-strip__track', strip);
-      gsap.fromTo(track, { x: 0 }, {
-        x: () => Math.min(0, -(track.scrollWidth - innerWidth)),
-        ease: 'none',
-        scrollTrigger: { trigger: strip, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
+      if (!track) return;
+
+      const originals = [...track.children];
+      if (!originals.length) return;
+
+      originals.forEach((item, idx) => {
+        if (idx % 2 === 1) item.classList.add('is-offset');
       });
+
+      const makeCloneSet = () => originals.map((item) => {
+        const clone = item.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        return clone;
+      });
+
+      // Keep at least two full identical halves (2^k sets) so xPercent: -50 wraps with zero seam
+      track.append(...makeCloneSet());
+      while (track.scrollWidth < innerWidth * 2.2) {
+        const current = [...track.children];
+        track.append(...current.map((n) => {
+          const clone = n.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          return clone;
+        }));
+      }
+
+      strip.classList.add('is-marquee');
+      const duration = Math.max(26, originals.length * 5.2);
+      const tween = gsap.to(track, {
+        xPercent: -50,
+        duration,
+        ease: 'none',
+        repeat: -1,
+      });
+
+      const pause = () => gsap.to(tween, { timeScale: 0, duration: 0.45, ease: 'power2.out', overwrite: true });
+      const resume = () => gsap.to(tween, { timeScale: 1, duration: 0.6, ease: 'power2.out', overwrite: true });
+      strip.addEventListener('pointerenter', pause);
+      strip.addEventListener('pointerleave', resume);
+      strip.addEventListener('focusin', pause);
+      strip.addEventListener('focusout', resume);
     });
     const items = $$('.bend-strip .bend-item');
     makeBender(window, () => scrollY, () => items);
@@ -481,6 +517,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ST.refresh());
   } else {
     root.classList.remove('intro-pending');
+    $$('[data-drift]').forEach((strip) => strip.classList.add('is-static'));
   }
 
   const deepLink = slugFromHash();

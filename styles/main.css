@@ -390,10 +390,16 @@ p.slot-text, .slot-block { display: block; padding: 14px 16px; line-height: 1.6;
 
 /* ---------- Bending strip ---------- */
 .bend-strip { margin-top: clamp(72px, 10vw, 140px); overflow: hidden; }
+.bend-strip.is-static { overflow-x: auto; scrollbar-width: thin; }
 .bend-strip__track {
-  display: flex; gap: clamp(14px, 1.6vw, 24px);
+  display: flex;
+  gap: 0;
   width: max-content;
   padding-inline: var(--gutter);
+}
+.bend-strip.is-marquee .bend-strip__track {
+  padding-inline: 0;
+  will-change: transform;
 }
 .bend-item {
   width: clamp(220px, 24vw, 340px);
@@ -402,7 +408,10 @@ p.slot-text, .slot-block { display: block; padding: 14px 16px; line-height: 1.6;
   transform-origin: 50% 50%;
   will-change: transform;
 }
+.bend-strip .bend-item { margin-right: clamp(14px, 1.6vw, 24px); }
 .bend-item:nth-child(even) { margin-top: 48px; }
+.bend-strip.is-marquee .bend-item:nth-child(even) { margin-top: 0; }
+.bend-strip.is-marquee .bend-item.is-offset { margin-top: 48px; }
 
 /* ---------- Experience · Color Stack ---------- */
 .stack { display: grid; gap: 4vh; }
