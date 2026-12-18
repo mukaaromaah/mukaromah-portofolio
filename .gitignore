@@ -5,3 +5,7 @@ deploy-staging/
 staging_build/
 .DS_Store
 Thumbs.db
+dist/
+
+# Raw source materials (CV, certificates, private photos) — never deploy
+bahan/
