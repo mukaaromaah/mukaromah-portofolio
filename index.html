@@ -1,1205 +1,391 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MUKAROMAH — Architectural Portfolio (Informatics &amp; Robotics)</title>
-  <meta name="description" content="Mukaromah — Informatics Engineering student at Universitas Negeri Malang (GPA 3.94/4.00). Web platforms, IoT &amp; autonomous robotics research, international programs in Japan &amp; Malaysia.">
-  <meta name="keywords" content="Mukaromah, Universitas Negeri Malang, Informatics Engineering, Web Developer, IoT, Autonomous Robotics, ISMEE 2025, KOSEN, UiTM">
-  <meta name="author" content="Mukaromah">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mukaromah — Informatics Engineering, Universitas Negeri Malang</title>
+  <meta name="description" content="Mukaromah is an informatics engineering student at Universitas Negeri Malang working on IoT and robotic systems for environmental monitoring, and the websites and apps around them.">
+  <meta name="theme-color" content="#0A0F1D">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0F1D'/%3E%3Cpath d='M18 46V19l14 17 14-17v27' fill='none' stroke='%23F4F7FC' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="MUKAROMAH — Built for Web. Engineered for the Field.">
-  <meta property="og:description" content="Informatics Engineering student at Universitas Negeri Malang (GPA 3.94/4.00). Web architecture, IoT telemetry, autonomous robotics research.">
-  <meta property="og:url" content="https://mukaromah.my.id">
-
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230B152B'/><rect x='18' y='18' width='64' height='64' fill='none' stroke='%23F4F7FC' stroke-width='6'/><path d='M30 70V30L50 54L70 30V70' fill='none' stroke='%237FB2F0' stroke-width='6' stroke-linejoin='miter'/></svg>">
-
-  <!-- Exact Oryzo.ai Architectural Typography: Inter Tight (Halyard Variable Match), Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Typography: Dream Avenue, Cormorant Garamond, Plus Jakarta Sans, Inter Tight, Inter, JetBrains Mono -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/main.css">
+
+  <script>
+    // Runs before paint: enables JS-only styles and decides whether the intro plays.
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var seen = sessionStorage.getItem('mk-intro');
+        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var deepLink = location.hash.indexOf('#work/') === 0;
+        if (!seen && !reduce && !deepLink) root.classList.add('intro-pending');
+      } catch (e) {}
+      // Safety net: never leave the intro covering the page if scripts fail.
+      setTimeout(function () { root.classList.remove('intro-pending'); }, 4000);
+    })();
+  </script>
 </head>
 <body>
-  <!-- ========================================================================
-       SUBTLE BACKGROUND CELESTIAL CANVAS (Right-Weighted, No Game HUD)
-       ======================================================================== -->
-  <div class="space-canvas-wrap" aria-hidden="true">
-    <canvas id="space-webgl-canvas"></canvas>
-    <canvas id="space-hud-canvas"></canvas>
-    <div class="space-vignette-overlay" aria-hidden="true"></div>
-    <img
-      id="moon-texture-source"
-      src="/assets/aistudio/e9d4166c03b09b3347afb011a77cca60_267f80bf.jpg"
-      alt=""
-      crossorigin="anonymous"
-      style="display: none;"
-    >
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Transition 7 · Logo Cover (first visit only) -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro__mark">
+      <svg class="mono" viewBox="0 0 120 120" width="112" height="112">
+        <circle cx="60" cy="60" r="54" pathLength="1" />
+        <path d="M36 82V38l24 29 24-29v44" pathLength="1" />
+      </svg>
+      <p class="intro__word">Mukaromah</p>
+    </div>
+    <button class="intro__skip" type="button" tabindex="-1">Skip</button>
   </div>
 
-  <!-- ========================================================================
-       TOP NAVIGATION BAR (Fixed, Full-Bleed, Sharp Architectural)
-       ======================================================================== -->
-  <!-- ========================================================================
-       TOP NAVIGATION BAR (Fixed Glassmorphic Navigation)
-       ======================================================================== -->
-  <header class="top-nav-glass fixed top-0 left-0 right-0 z-50 h-20 border-b border-white/10 bg-white/5 backdrop-blur-md" id="top-nav">
-    <div class="nav-glass-inner mx-auto flex h-full max-w-7xl items-center justify-between px-6 md:px-12">
-      <!-- Logo di kiri -->
-      <a href="#hero" class="nav-brand-text text-xl font-bold tracking-tight text-white transition hover:text-sky-300">
-        mukaromah
+  <!-- Transition 4 · Fade & Sweep layer -->
+  <div class="sweep" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="wordmark" href="#top" data-nav>
+        <svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><path d="M16 48V16l16 19 16-19v32" /></svg>
+        <span>Mukaromah</span>
       </a>
-
-      <!-- Nav links & Tombol Contact pill di kanan -->
-      <div class="nav-glass-right hidden items-center gap-9 md:flex">
-        <nav aria-label="Main Navigation">
-          <ul class="nav-glass-links flex items-center gap-8 text-sm font-semibold lowercase tracking-wide text-slate-200">
-            <li>
-              <a href="#about" class="transition hover:text-white hover:drop-shadow-[0_0_12px_rgba(125,211,252,0.7)]">about</a>
-            </li>
-            <li>
-              <a href="#work" class="transition hover:text-white hover:drop-shadow-[0_0_12px_rgba(125,211,252,0.7)]">work</a>
-            </li>
-            <li>
-              <a href="#experience" class="transition hover:text-white hover:drop-shadow-[0_0_12px_rgba(125,211,252,0.7)]">experience</a>
-            </li>
-          </ul>
-        </nav>
-
-        <a href="#contact" class="btn-contact-pill rounded-full border border-sky-300/40 bg-white/5 px-5 py-2 text-sm font-semibold text-white shadow-[0_0_18px_rgba(56,189,248,0.25)] transition hover:-translate-y-0.5 hover:border-sky-300/80 hover:bg-sky-400/15 hover:shadow-[0_0_26px_rgba(56,189,248,0.45)]">
-          Contact
-        </a>
-      </div>
-
-      <!-- Mobile Hamburger Button -->
-      <button
-        type="button"
-        id="mobile-toggle"
-        aria-label="Toggle Menu"
-        aria-expanded="false"
-        aria-controls="mobile-nav-drawer"
-        class="mobile-nav-toggle-btn flex flex-col items-end justify-center gap-1.5 p-2 text-white md:hidden"
-      >
-        <span class="block h-0.5 w-6 rounded-full bg-white"></span>
-        <span class="block h-0.5 w-4 rounded-full bg-white"></span>
-        <span class="block h-0.5 w-5 rounded-full bg-white"></span>
-      </button>
-    </div>
-
-    <!-- Mobile Dropdown Menu -->
-    <div class="mobile-glass-drawer border-b border-white/10 bg-[#050816]/95 px-6 py-6 backdrop-blur-xl md:hidden" id="mobile-nav-drawer" aria-hidden="true">
-      <ul class="flex flex-col gap-4 text-base font-medium lowercase text-slate-200">
-        <li>
-          <a href="#about" class="mobile-glass-item transition hover:text-sky-300">about</a>
-        </li>
-        <li>
-          <a href="#work" class="mobile-glass-item transition hover:text-sky-300">work</a>
-        </li>
-        <li>
-          <a href="#experience" class="mobile-glass-item transition hover:text-sky-300">experience</a>
-        </li>
-        <li class="pt-2">
-          <a href="#contact" class="btn-contact-pill inline-block mobile-glass-item rounded-full border border-sky-300/40 bg-white/5 px-5 py-2 text-sm font-semibold text-white shadow-[0_0_18px_rgba(56,189,248,0.25)]">
-            Contact
-          </a>
-        </li>
-      </ul>
+      <nav class="nav" aria-label="Main">
+        <a href="#work" data-nav>Work</a>
+        <a href="#academic" data-nav>Academic</a>
+        <a href="#experience" data-nav>Experience</a>
+        <a href="#recognition" data-nav>Recognition</a>
+        <a href="#contact" data-nav>Contact</a>
+      </nav>
+      <a class="btn btn--ghost btn--sm header-cv" href="assets/aistudio/CV_Mukaromah_OIA_f28ce201.pdf" target="_blank" rel="noopener" download="CV_Mukaromah.pdf">CV <span aria-hidden="true">↗</span></a>
+      <button class="menu-btn" type="button" popovertarget="mobile-menu" aria-label="Open menu">Menu</button>
     </div>
   </header>
 
-  <main id="main-content">
-    <!-- ======================================================================
-         SECTION 01: HERO (AI Studio Cinematic Editorial × Cosmic Backdrop)
-         ====================================================================== -->
-    <div class="hero-wrapper-cosmic relative min-h-screen w-full overflow-hidden bg-[#050816] text-white selection:bg-sky-500/30 selection:text-sky-200">
-      <!-- Cosmic Starry Night & Clouds Backdrop -->
-      <div class="hero-cosmic-backdrop pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-        <img
-          src="/assets/aistudio/Screenshot_2026-10-28_214151.png_581fd1b1_2fd632d7.jpg"
-          alt=""
-          class="h-full w-full object-cover object-bottom opacity-60"
-          loading="eager"
-        >
-        <div class="hero-cosmic-overlay absolute inset-0 bg-gradient-to-b from-[#050816]/60 via-[#050816]/20 to-[#050816]"></div>
+  <nav id="mobile-menu" class="mobile-menu" popover aria-label="Mobile">
+    <button class="mobile-menu__close" type="button" popovertarget="mobile-menu" popovertargetaction="hide">Close</button>
+    <a href="#work" data-nav>Work</a>
+    <a href="#academic" data-nav>Academic</a>
+    <a href="#experience" data-nav>Experience</a>
+    <a href="#recognition" data-nav>Recognition</a>
+    <a href="#contact" data-nav>Contact</a>
+  </nav>
+
+  <main id="main">
+    <!-- ───────────────────────── HERO ───────────────────────── -->
+    <section class="hero surface-dark" id="top" tabindex="-1" aria-labelledby="hero-name">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow" data-line><span>Informatics Engineering · Universitas Negeri Malang</span></p>
+          <h1 class="hero__name" id="hero-name" data-line><span>Mukaromah</span></h1>
+          <p class="hero__lead" data-line><span>
+            I work on IoT and robotic systems for environmental monitoring, from multi-sensor methane
+            monitoring at a landfill to the mobile apps and websites built along the way.
+          </span></p>
+          <div class="hero__actions" data-line><span>
+            <a class="btn btn--solid" href="#work" data-nav>View selected work</a>
+            <a class="btn btn--ghost" href="assets/aistudio/CV_Mukaromah_OIA_f28ce201.pdf" target="_blank" rel="noopener" download="CV_Mukaromah.pdf">Download CV (PDF) <span aria-hidden="true">↗</span></a>
+          </span></div>
+        </div>
+
+        <figure class="hero__portrait slot slot--portrait" data-slot="portrait">
+          <span>Portrait · 4:5<br>bahan/portrait</span>
+        </figure>
       </div>
 
-      <!-- Hero 2-Column Grid -->
-      <section
-        id="hero"
-        class="hero-content-container relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-6 pt-24 pb-0 md:px-12"
-        aria-label="Hero Overview"
-      >
-        <div class="hero-grid-split grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <!-- KOLOM KIRI -->
-          <div class="hero-left-editorial z-20 flex flex-col items-start py-8 lg:col-span-7">
-            <!-- Badge kecil monospace -->
-            <div class="hero-mono-badge mb-5 inline-flex items-center gap-2.5 rounded-full border border-sky-300/25 bg-white/5 px-4 py-1.5 font-mono text-xs font-medium tracking-wider text-slate-200 shadow-[0_0_20px_rgba(56,189,248,0.12)] backdrop-blur-md">
-              <span class="badge-dot h-2 w-2 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8]" aria-hidden="true"></span>
-              <span>Hi, I am Mukaromah</span>
-            </div>
-
-            <!-- Heading utama serif elegan (Dream Avenue) dengan efek text-gradient -->
-            <h1 class="hero-dream-title font-dream mb-6 bg-gradient-to-r from-white via-slate-100 to-sky-300 bg-clip-text text-5xl leading-[0.98] font-normal tracking-tight text-transparent drop-shadow-[0_0_25px_rgba(125,211,252,0.35)] sm:text-6xl xl:text-7xl">
-              Data Engineer &amp;<br>Researcher
-            </h1>
-
-            <!-- Paragraf deskripsi text-slate-300 -->
-            <p class="hero-desc-lead mb-9 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Informatics Engineering student at Universitas Negeri Malang,
-              crafting thoughtful web architectures, IoT &amp; autonomous
-              robotics research, organizational governance, and cross-border
-              academic collaboration.
-            </p>
-
-            <!-- 2 Tombol CTA -->
-            <div class="hero-cta-row flex flex-wrap items-center gap-4">
-              <!-- CTA 1: Explore Projects (Solid Cyan/Indigo Glow) -->
-              <a
-                href="#work"
-                class="btn-cta-explore inline-flex items-center gap-2.5 rounded-full border border-cyan-200/40 bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_0_28px_rgba(6,182,212,0.45)] transition hover:-translate-y-0.5 hover:shadow-[0_0_38px_rgba(56,189,248,0.7)]"
-              >
-                <span>Explore Projects</span>
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  aria-hidden="true"
-                  style="width: 16px; height: 16px;"
-                >
-                  <path
-                    d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </a>
-
-              <!-- CTA 2: Download CV (Glass Outline) -->
-              <a
-                href="/assets/aistudio/CV_Mukaromah_OIA_f28ce201.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                download="CV_Mukaromah_OIA.pdf"
-                class="btn-cta-cv inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-semibold text-slate-200 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-sky-300/60 hover:bg-white/10 hover:text-white hover:shadow-[0_0_22px_rgba(125,211,252,0.25)]"
-              >
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  aria-hidden="true"
-                  style="width: 16px; height: 16px;"
-                >
-                  <path
-                    d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <polyline
-                    points="7 10 12 15 17 10"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <line
-                    x1="12"
-                    y1="15"
-                    x2="12"
-                    y2="3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-                <span>Download CV</span>
-              </a>
-            </div>
+      <div class="container">
+        <dl class="facts">
+          <div class="fact">
+            <dt>GPA</dt>
+            <dd><span class="scribble-wrap"><span class="num">3.94</span><svg class="scribble" viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 52C22 26 82 10 132 14c46 4 62 22 56 40-8 22-92 28-134 18C20 64 12 42 44 28c32-14 104-14 128 0" /></svg></span><span class="fact__unit">/ 4.00</span></dd>
           </div>
-
-          <!-- KOLOM KANAN: Area gambar potret, glow biru lembut di belakang bulan, animasi satelit, & bottom gradient overlay -->
-          <div class="hero-right-visual relative flex items-end justify-center lg:col-span-5">
-            <div class="hero-visual-card-wrap relative flex min-h-[480px] w-full max-w-[520px] items-end justify-center sm:min-h-[580px]">
-              <!-- Efek Glow Biru Lembut di Belakang Bulan -->
-              <div
-                aria-hidden="true"
-                class="glow-orb-center pointer-events-none absolute top-[12%] left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-sky-400/35 blur-[64px] sm:h-96 sm:w-96"
-              ></div>
-              <div
-                aria-hidden="true"
-                class="glow-orb-right pointer-events-none absolute -top-6 right-4 h-72 w-52 rotate-[30deg] rounded-full bg-blue-500/30 blur-[48px]"
-              ></div>
-
-              <!-- Ikon/Gambar Satelit dengan Animasi Floating Halus (CSS Keyframes) -->
-              <div
-                aria-hidden="true"
-                class="hero-satellite-float animate-satellite-float pointer-events-none absolute top-[5%] left-[14%] z-30 w-28 drop-shadow-[0_8px_22px_rgba(56,189,248,0.5)] sm:w-36"
-              >
-                <svg
-                  viewBox="0 0 160 110"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-auto w-full"
-                  style="width: 100%; height: auto; display: block;"
-                >
-                  <g transform="rotate(28 80 55)">
-                    <rect
-                      x="6"
-                      y="44"
-                      width="52"
-                      height="20"
-                      rx="2"
-                      fill="#1E3A5F"
-                      stroke="#7DD3FC"
-                      stroke-width="1.2"
-                    />
-                    <line
-                      x1="19"
-                      y1="44"
-                      x2="19"
-                      y2="64"
-                      stroke="#38BDF8"
-                      stroke-width="0.8"
-                      stroke-opacity="0.7"
-                    />
-                    <line
-                      x1="32"
-                      y1="44"
-                      x2="32"
-                      y2="64"
-                      stroke="#38BDF8"
-                      stroke-width="0.8"
-                      stroke-opacity="0.7"
-                    />
-                    <line
-                      x1="45"
-                      y1="44"
-                      x2="45"
-                      y2="64"
-                      stroke="#38BDF8"
-                      stroke-width="0.8"
-                      stroke-opacity="0.7"
-                    />
-                    <line
-                      x1="6"
-                      y1="54"
-                      x2="58"
-                      y2="54"
-                      stroke="#38BDF8"
-                      stroke-width="0.8"
-                      stroke-opacity="0.7"
-                    />
-                    <rect
-                      x="102"
-                      y="44"
-                      width="52"
-                      height="20"
-                      rx="2"
-                      fill="#1E3A5F"
-                      stroke="#7DD3FC"
-                      stroke-width="1.2"
-                    />
-                    <line
-                      x1="115"
-                      y1="44"
-                      x2="115"
-                      y2="64"
-                      stroke="#38BDF8"
-                      stroke-width="0.8"
-                      stroke-opacity="0.7"
-                    />
-                    <line
-                      x1="128"
-                      y1="44"
-                      x2="128"
-                      y2="64"
-                      stroke="#38BDF8"
-                      stroke-width="0.8"
-                      stroke-opacity="0.7"
-                    />
-                    <line
-                      x1="141"
-                      y1="44"
-                      x2="141"
-                      y2="64"
-                      stroke="#38BDF8"
-                      stroke-width="0.8"
-                      stroke-opacity="0.7"
-                    />
-                    <line
-                      x1="102"
-                      y1="54"
-                      x2="154"
-                      y2="54"
-                      stroke="#38BDF8"
-                      stroke-width="0.8"
-                      stroke-opacity="0.7"
-                    />
-                    <line
-                      x1="58"
-                      y1="54"
-                      x2="66"
-                      y2="54"
-                      stroke="#CBD5E1"
-                      stroke-width="2.2"
-                    />
-                    <line
-                      x1="94"
-                      y1="54"
-                      x2="102"
-                      y2="54"
-                      stroke="#CBD5E1"
-                      stroke-width="2.2"
-                    />
-                    <rect
-                      x="65"
-                      y="40"
-                      width="30"
-                      height="28"
-                      rx="5"
-                      fill="#E2E8F0"
-                      stroke="#94A3B8"
-                      stroke-width="1.4"
-                    />
-                    <rect
-                      x="70"
-                      y="45"
-                      width="20"
-                      height="18"
-                      rx="3"
-                      fill="#94A3B8"
-                    />
-                    <ellipse
-                      cx="80"
-                      cy="34"
-                      rx="10"
-                      ry="4.5"
-                      fill="#F8FAFC"
-                      stroke="#64748B"
-                      stroke-width="1.2"
-                    />
-                    <line
-                      x1="80"
-                      y1="34"
-                      x2="80"
-                      y2="25"
-                      stroke="#38BDF8"
-                      stroke-width="1.5"
-                    />
-                    <circle cx="80" cy="24" r="2.5" fill="#38BDF8" />
-                  </g>
-                </svg>
-              </div>
-
-              <!-- Area Gambar Potret & Bulan -->
-              <div class="hero-portrait-stage relative z-20 h-[480px] w-full overflow-hidden rounded-t-3xl sm:h-[580px]">
-                <img
-                  src="/assets/aistudio/Screenshot_2026-10-28_214151_40cc9f5b.png"
-                  alt="Mukaromah — Data Engineer &amp; Researcher"
-                  class="hero-portrait-moon-img pointer-events-none absolute -top-[14%] -left-[127%] h-[115%] w-auto max-w-none select-none object-cover"
-                  loading="eager"
-                >
-
-                <!-- Bottom Gradient Overlay agar bagian bawah foto menyatu halus dengan halaman -->
-                <div
-                  aria-hidden="true"
-                  class="hero-portrait-bottom-gradient pointer-events-none absolute inset-0 z-30 bg-gradient-to-t from-[#050816] via-transparent to-transparent"
-                ></div>
-              </div>
-            </div>
+          <div class="fact">
+            <dt>Research grants</dt>
+            <dd><span class="num">3</span><span class="fact__unit">Universitas Negeri Malang</span></dd>
           </div>
+          <div class="fact">
+            <dt>International paper</dt>
+            <dd><span class="num">ISMEE</span><span class="fact__unit">2025 · presenter &amp; co-author</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Competition awards</dt>
+            <dd><span class="num">7</span><span class="fact__unit">2024 – 2026</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Programs abroad</dt>
+            <dd><span class="num">2</span><span class="fact__unit">Japan · Malaysia</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── WORK ───────────────────────── -->
+    <section class="section surface-light" id="work" tabindex="-1" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-head" data-diagonal>
+          <p class="eyebrow">Selected work</p>
+          <h2 id="work-title">Research in the field, <em>and the web around it.</em></h2>
+          <p class="section-head__intro">Three funded research projects on environmental monitoring, one international paper, and the websites and apps built along the way.</p>
+        </header>
+
+        <div class="work-grid">
+          <a class="work-card work-card--feature" href="#work/aiot-robot" data-open="aiot-robot">
+            <figure class="media slot slot--landscape" data-slot="proyek/aiot-robot/cover"><span>Cover · 4:3<br>bahan/proyek/aiot-robot</span></figure>
+            <p class="work-card__meta">Research grant · AIoT &amp; robotics</p>
+            <h3 class="work-card__title">AIoT smart mobile robot for pollution detection and landfill mapping</h3>
+            <span class="work-card__more">Read case study <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="work-card work-card--feature" href="#work/ismee-methane" data-open="ismee-methane">
+            <figure class="media slot slot--landscape" data-slot="proyek/ismee-methane/cover"><span>Cover · 4:3<br>bahan/proyek/ismee-methane</span></figure>
+            <p class="work-card__meta">Paper · ISMEE 2025</p>
+            <h3 class="work-card__title">Multi-sensor methane and air quality monitoring at Supit Urang Landfill</h3>
+            <span class="work-card__more">Read case study <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="work-card" href="#work/gas-robot" data-open="gas-robot">
+            <figure class="media slot slot--card" data-slot="proyek/gas-robot/cover"><span>Cover · 16:10<br>bahan/proyek/gas-robot</span></figure>
+            <p class="work-card__meta">Research grant · Robotics</p>
+            <h3 class="work-card__title">Autonomous robot for hazardous gas detection</h3>
+            <span class="work-card__more">Read case study <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="work-card" href="#work/smart-weighing" data-open="smart-weighing">
+            <figure class="media slot slot--card" data-slot="proyek/smart-weighing/cover"><span>Cover · 16:10<br>bahan/proyek/smart-weighing</span></figure>
+            <p class="work-card__meta">Research grant · IoT</p>
+            <h3 class="work-card__title">Smart weighing for waste management</h3>
+            <span class="work-card__more">Read case study <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="work-card" href="#work/air-quality-app" data-open="air-quality-app">
+            <figure class="media slot slot--card" data-slot="proyek/air-quality-app/cover"><span>Cover · 16:10<br>bahan/proyek/air-quality-app</span></figure>
+            <p class="work-card__meta">Mobile app</p>
+            <h3 class="work-card__title">Air quality monitoring app for landfill areas</h3>
+            <span class="work-card__more">Read case study <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="work-card" href="#work/big-data-web" data-open="big-data-web">
+            <figure class="media slot slot--card" data-slot="proyek/big-data-web/cover"><span>Cover · 16:10<br>bahan/proyek/big-data-web</span></figure>
+            <p class="work-card__meta">Web · Data Research Team · Ongoing</p>
+            <h3 class="work-card__title">Web-based big data project</h3>
+            <span class="work-card__more">Read case study <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="work-card" href="#work/spektrum" data-open="spektrum">
+            <figure class="media slot slot--card" data-slot="proyek/spektrum/cover"><span>Cover · 16:10<br>bahan/proyek/spektrum</span></figure>
+            <p class="work-card__meta">Website · Academic project</p>
+            <h3 class="work-card__title">Spektrum Teknologi company profile</h3>
+            <span class="work-card__more">Read case study <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="work-card" href="#work/eksas-bakes" data-open="eksas-bakes">
+            <figure class="media slot slot--card" data-slot="proyek/eksas-bakes/cover"><span>Cover · 16:10<br>bahan/proyek/eksas-bakes</span></figure>
+            <p class="work-card__meta">Website · Class project</p>
+            <h3 class="work-card__title">Eksas Bakes bakery website</h3>
+            <span class="work-card__more">Read case study <span aria-hidden="true">→</span></span>
+          </a>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <!-- SECTION DIVIDER -->
-    <div class="section-divider-line" aria-hidden="true"></div>
+    <!-- ───────────────────────── ACADEMIC & GLOBAL ───────────────────────── -->
+    <section class="section surface-dark" id="academic" tabindex="-1" aria-labelledby="academic-title">
+      <div class="container">
+        <header class="section-head" data-diagonal>
+          <p class="eyebrow">Academic &amp; global</p>
+          <h2 id="academic-title">Trained in Malang, <em>tested abroad.</em></h2>
+        </header>
 
-    <!-- ======================================================================
-         SECTION 02: SELECTED WORK & RESEARCH (Oryzo Spec-Sheet Matrix — 8 Projects)
-         ====================================================================== -->
-    <section class="section work-section" id="work" aria-label="Selected Work &amp; Research">
-      <div class="asymmetric-grid">
-        <!-- Left Column: Columns 1–4 -->
-        <div class="col-left">
-          <div class="sticky-side">
-            <div class="section-tag-row">
-              <span class="index-num">01</span>
-              <span class="section-tag">CATALOG</span>
-            </div>
-            <h2 class="section-heading">EIGHT SYSTEMS.<br>ZERO FILLER.</h2>
-            <p class="section-statement">
-              Production web interfaces, funded IoT &amp; robotics grants at Universitas Negeri Malang, and international symposium research.
-            </p>
+        <div class="academic">
+          <article class="edu">
+            <p class="edu__years num">2024 – present</p>
+            <h3 class="edu__school">Universitas Negeri Malang</h3>
+            <p class="edu__degree">Bachelor of Informatics Engineering (S1 Teknik Informatika)</p>
+            <p class="edu__gpa"><span class="num">3.94</span> <span>/ 4.00 GPA</span></p>
+            <p class="edu__focus">Focus: programming, robotics systems, Internet of Things, embedded systems, and data analysis.</p>
+          </article>
 
-            <!-- Filter Controls: Sharp Rectangular -->
-            <div class="filter-controls" role="tablist" aria-label="Filter Projects">
-              <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">ALL [8]</button>
-              <button type="button" class="filter-tab" data-filter="web" role="tab" aria-selected="false">WEB &amp; APPS</button>
-              <button type="button" class="filter-tab" data-filter="iot" role="tab" aria-selected="false">IOT &amp; ROBOTICS</button>
-              <button type="button" class="filter-tab" data-filter="research" role="tab" aria-selected="false">RESEARCH</button>
-            </div>
-
-            <!-- Sticky Left Column 3D Exploration Rover Robot Stage (Option C1) -->
-            <div id="rover-stage-container" class="rover-stage-box" aria-label="MK-26 AIoT Exploration Rover 3D Stage">
-              <div class="rover-badge-top">MK-26 AUTONOMOUS AIoT ROVER · UM GRANT</div>
-              <canvas id="rover-webgl-canvas"></canvas>
-              <div class="rover-badge-bottom">DRAG TO ROTATE 360° · SENSOR HEAD TRACKS CURSOR</div>
-            </div>
-          </div>
+          <ol class="abroad">
+            <li class="abroad__item">
+              <p class="abroad__when"><span class="num">2026</span> · Japan</p>
+              <h3>Kagoshima KOSEN</h3>
+              <p class="abroad__program">UM-GIE Short Term KOSEN Immersion Program</p>
+              <p>An international engineering immersion with technical learning, laboratory visits, and cross-cultural collaboration.</p>
+            </li>
+            <li class="abroad__item">
+              <p class="abroad__when"><span class="num">2025</span> · Malaysia</p>
+              <h3>Universiti Teknologi MARA (UiTM)</h3>
+              <p class="abroad__program">Global Project-Based Learning (GPBL)</p>
+              <p>An international collaborative engineering program, building a LEGO EV3 robotics project with students from other countries.</p>
+            </li>
+          </ol>
         </div>
+      </div>
 
-        <!-- Right Column: Columns 5–12 -->
-        <div class="col-right">
-          <div class="projects-matrix" id="projects-container">
-            <!-- Project 01: Spektrum Teknologi -->
-            <article class="spec-card" data-category="web" id="project-card-spektrum">
-              <div class="card-top-bar">
-                <span class="card-index">01</span>
-                <span class="card-category">WEB ARCHITECTURE</span>
-              </div>
-              <h3 class="card-title">Spektrum Teknologi</h3>
-              <p class="card-subtitle">Corporate Profile &amp; Service Hierarchy</p>
-              <p class="card-description">
-                Company profile architecture built to present corporate engineering services and client communication channels without clutter.
-              </p>
-              <div class="card-spec-table">
-                <div class="card-spec-row">
-                  <span class="cs-label">TYPE</span>
-                  <span class="cs-value">Company Profile Website</span>
-                </div>
-                <div class="card-spec-row">
-                  <span class="cs-label">STACK</span>
-                  <span class="cs-value">HTML5, CSS3, Responsive Layout</span>
-                </div>
-                <div class="card-spec-row">
-                  <span class="cs-label">CONTEXT</span>
-                  <span class="cs-value">Academic Project</span>
-                </div>
-              </div>
-              <button type="button" class="btn btn-card-action open-dossier" data-project-id="spektrum">
-                <span>READ FULL SPECIFICATION →</span>
-              </button>
-            </article>
+      <!-- Transition 1 · Bending Images (velocity-based, no WebGL) -->
+      <div class="bend-strip" data-drift aria-label="Photos from international programs">
+        <div class="bend-strip__track">
+          <figure class="bend-item slot slot--photo" data-slot="kegiatan/kosen-1"><span>KOSEN · photo 1<br>bahan/kegiatan</span></figure>
+          <figure class="bend-item slot slot--photo" data-slot="kegiatan/kosen-2"><span>KOSEN · photo 2<br>bahan/kegiatan</span></figure>
+          <figure class="bend-item slot slot--photo" data-slot="kegiatan/kosen-3"><span>KOSEN · photo 3<br>bahan/kegiatan</span></figure>
+          <figure class="bend-item slot slot--photo" data-slot="kegiatan/uitm-1"><span>UiTM · photo 1<br>bahan/kegiatan</span></figure>
+          <figure class="bend-item slot slot--photo" data-slot="kegiatan/uitm-2"><span>UiTM · photo 2<br>bahan/kegiatan</span></figure>
+          <figure class="bend-item slot slot--photo" data-slot="kegiatan/uitm-3"><span>UiTM · photo 3<br>bahan/kegiatan</span></figure>
+        </div>
+      </div>
+    </section>
 
-            <!-- Project 02: Eksas Bakes -->
-            <article class="spec-card" data-category="web" id="project-card-eksas">
-              <div class="card-top-bar">
-                <span class="card-index">02</span>
-                <span class="card-category">COMMERCIAL FRONTEND</span>
-              </div>
-              <h3 class="card-title">Eksas Bakes</h3>
-              <p class="card-subtitle">Artisanal Bakery &amp; Product Catalog</p>
-              <p class="card-description">
-                Digital storefront and product catalog designed for an artisanal bakery. Built to make browsing pastries and placing inquiries effortless.
-              </p>
-              <div class="card-spec-table">
-                <div class="card-spec-row">
-                  <span class="cs-label">TYPE</span>
-                  <span class="cs-value">Commercial Bakery Web</span>
-                </div>
-                <div class="card-spec-row">
-                  <span class="cs-label">STACK</span>
-                  <span class="cs-value">Frontend UI, Product Catalog</span>
-                </div>
-                <div class="card-spec-row">
-                  <span class="cs-label">CONTEXT</span>
-                  <span class="cs-value">Class Project</span>
-                </div>
-              </div>
-              <button type="button" class="btn btn-card-action open-dossier" data-project-id="eksas">
-                <span>READ FULL SPECIFICATION →</span>
-              </button>
-            </article>
+    <!-- ───────────────────────── EXPERIENCE ───────────────────────── -->
+    <section class="section surface-light" id="experience" tabindex="-1" aria-labelledby="experience-title">
+      <div class="container">
+        <header class="section-head" data-diagonal>
+          <p class="eyebrow">Experience</p>
+          <h2 id="experience-title">Teaching, coordinating, <em>researching.</em></h2>
+        </header>
 
-            <!-- Project 03: Supit Urang Methane System -->
-            <article class="spec-card" data-category="research" id="project-card-ismee">
-              <div class="card-top-bar">
-                <span class="card-index">03</span>
-                <span class="card-category">INTERNATIONAL SYMPOSIUM</span>
-              </div>
-              <h3 class="card-title">Supit Urang Methane &amp; Air Quality System</h3>
-              <p class="card-subtitle">Empirical Environmental Telemetry Array</p>
-              <p class="card-description">
-                Empirical multi-sensor system measuring methane concentration and air quality across the Supit Urang landfill. Co-authored and presented at ISMEE 2025.
-              </p>
-              <div class="card-spec-table">
-                <div class="card-spec-row">
-                  <span class="cs-label">PUBLICATION</span>
-                  <span class="cs-value">ISMEE 2025 Symposium (UPI)</span>
-                </div>
-                <div class="card-spec-row">
-                  <span class="cs-label">ROLE</span>
-                  <span class="cs-value">Presenter &amp; Co-Author</span>
-                </div>
-                <div class="card-spec-row">
-                  <span class="cs-label">DOMAIN</span>
-                  <span class="cs-value">Multi-Sensor Telemetry</span>
-                </div>
-              </div>
-              <button type="button" class="btn btn-card-action open-dossier" data-project-id="ismee">
-                <span>READ FULL SPECIFICATION →</span>
-              </button>
-            </article>
+        <!-- Transition 5 · Color Stack -->
+        <ol class="stack">
+          <li class="stack-card stack-card--1">
+            <div class="stack-card__dim" aria-hidden="true"></div>
+            <p class="stack-card__years num">2026 – present</p>
+            <h3 class="stack-card__role">Programming Instructor</h3>
+            <p class="stack-card__org">New Primagama</p>
+            <p class="stack-card__body">Teaching visual and text-based programming to elementary school students.</p>
+          </li>
+          <li class="stack-card stack-card--2">
+            <div class="stack-card__dim" aria-hidden="true"></div>
+            <p class="stack-card__years num">2025 – present</p>
+            <h3 class="stack-card__role">General Secretary</h3>
+            <p class="stack-card__org">Dewantara Research Team (DRT)</p>
+            <p class="stack-card__body">Coordinating research administration and collaboration between divisions, and supporting research projects and academic competition teams.</p>
+          </li>
+          <li class="stack-card stack-card--3">
+            <div class="stack-card__dim" aria-hidden="true"></div>
+            <p class="stack-card__years num">2025 – present</p>
+            <h3 class="stack-card__role">Research Member</h3>
+            <p class="stack-card__org">LPPM UM · Research and Community Service Institute</p>
+            <p class="stack-card__body">Taking part in university research initiatives.</p>
+          </li>
+          <li class="stack-card stack-card--4">
+            <div class="stack-card__dim" aria-hidden="true"></div>
+            <p class="stack-card__years num">2024</p>
+            <h3 class="stack-card__role">Tutor</h3>
+            <p class="stack-card__org">Vocational High School · Computer and Network Engineering (TKJ)</p>
+            <p class="stack-card__body">Tutoring students in the Computer and Network Engineering program.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-            <!-- Project 04: Landfill Air Quality Mobile Monitor -->
-            <article class="spec-card" data-category="iot" id="project-card-airquality">
-              <div class="card-top-bar">
-                <span class="card-index">04</span>
-                <span class="card-category">MOBILE TELEMETRY</span>
-              </div>
-              <h3 class="card-title">Landfill Air Quality Mobile Monitor</h3>
-              <p class="card-subtitle">Hazard Sensor Telemetry Dashboard</p>
-              <p class="card-description">
-                Mobile telemetry interface translating raw landfill gas sensor streams into real-time environmental safety indicators for field operators.
-              </p>
-              <div class="card-spec-table">
-                <div class="card-spec-row">
-                  <span class="cs-label">PLATFORM</span>
-                  <span class="cs-value">Mobile Application</span>
-                </div>
-                <div class="card-spec-row">
-                  <span class="cs-label">STACK</span>
-                  <span class="cs-value">Flutter, Dart, IoT Stream</span>
-                </div>
-                <div class="card-spec-row">
-                  <span class="cs-label">TARGET</span>
-                  <span class="cs-value">Landfill Hazard Monitoring</span>
-                </div>
-              </div>
-              <button type="button" class="btn btn-card-action open-dossier" data-project-id="airquality">
-                <span>READ FULL SPECIFICATION →</span>
-              </button>
-            </article>
+    <!-- ───────────────────────── RESEARCH & RECOGNITION ───────────────────────── -->
+    <section class="section surface-dark" id="recognition" tabindex="-1" aria-labelledby="recognition-title">
+      <div class="container">
+        <header class="section-head" data-diagonal>
+          <p class="eyebrow">Research &amp; recognition</p>
+          <h2 id="recognition-title">Presented, published, <em>recognised.</em></h2>
+        </header>
 
-            <!-- Project 05: Big Data Web Pipeline -->
-            <article class="spec-card" data-category="research" id="project-card-bigdata">
-              <div class="card-top-bar">
-                <span class="card-index">05</span>
-                <span class="card-category">DATA RESEARCH TEAM</span>
-              </div>
-              <h3 class="card-title">Big Data Web Pipeline</h3>
-              <p class="card-subtitle">Large-Scale Dataset Ingestion &amp; Visualization</p>
-              <p class="card-description">
-                Collaborative web-based big data research project handling large-scale dataset preprocessing, structuring, and analytical visualization.
-              </p>
-              <div class="card-spec-table">
-                <div class="card-spec-row">
-                  <span class="cs-label">ROLE</span>
-                  <span class="cs-value">Data Researcher</span>
-                </div>
-                <div class="card-spec-row">
-                  <span class="cs-label">STACK</span>
-                  <span class="cs-value">Python, Data Processing, Web</span>
-                </div>
-                <div class="card-spec-row">
-                  <span class="cs-label">STATUS</span>
-                  <span class="cs-value">Active Team Research</span>
-                </div>
-              </div>
-              <button type="button" class="btn btn-card-action open-dossier" data-project-id="bigdata">
-                <span>READ FULL SPECIFICATION →</span>
-              </button>
-            </article>
+        <article class="paper">
+          <p class="paper__venue"><span class="num">2025</span> · International Symposium on Material and Electrical Engineering (ISMEE), hosted by Universitas Pendidikan Indonesia</p>
+          <h3 class="paper__title">“Effectiveness of a Multi-Sensor System for Methane and Air Quality Monitoring in Supit Urang Landfill”</h3>
+          <p class="paper__role">Presenter &amp; co-author</p>
+          <div class="paper__actions">
+            <a class="btn btn--ghost" href="#work/ismee-methane" data-open="ismee-methane">Read case study</a>
+            <span class="btn btn--ghost is-slot" data-slot="paper/link" aria-disabled="true">Paper PDF / DOI · slot</span>
+          </div>
+        </article>
 
-            <!-- Project 06: Smart Weighing Waste System -->
-            <article class="spec-card" data-category="iot" id="project-card-smartweighing">
-              <div class="card-top-bar">
-                <span class="card-index">06</span>
-                <span class="card-category">UM RESEARCH GRANT</span>
-              </div>
-              <h3 class="card-title">Smart Weighing Waste System</h3>
-              <p class="card-subtitle">IoT Circular Economy Infrastructure</p>
-              <p class="card-description">
-                IoT-integrated weighing station engineered to track waste mass and material flow in support of circular economy infrastructure.
-              </p>
-              <div class="card-spec-table">
-                <div class="card-spec-row">
-                  <span class="cs-label">FUNDING</span>
-                  <span class="cs-value">UM Research Grant Awardee</span>
-                </div>
-                <div class="card-spec-row">
-                  <span class="cs-label">HARDWARE</span>
-                  <span class="cs-value">Arduino / ESP32, Load Cells</span>
-                </div>
-                <div class="card-spec-row">
-                  <span class="cs-label">FOCUS</span>
-                  <span class="cs-value">Circular Economy IoT</span>
-                </div>
-              </div>
-              <button type="button" class="btn btn-card-action open-dossier" data-project-id="smartweighing">
-                <span>READ FULL SPECIFICATION →</span>
-              </button>
-            </article>
+        <h3 class="awards-title">Awards</h3>
+        <ol class="awards">
+          <li><span class="num">2026</span><span class="awards__name">2nd Place · Qur’an Application Design Competition (MDAQ)</span><span class="awards__org">MTQ UM</span><span class="awards__cert slot-text" data-slot="sertifikat/mdaq-2026">certificate</span></li>
+          <li><span class="num">2026</span><span class="awards__name">3rd Place · Scientific Debate on the Contents of the Qur’an in English</span><span class="awards__org">MTQ UM</span><span class="awards__cert slot-text" data-slot="sertifikat/debate-2026">certificate</span></li>
+          <li><span class="num">2025</span><span class="awards__name">1st Place · Qur’an Application Design Competition (MDAQ)</span><span class="awards__org">MTQ UM</span><span class="awards__cert slot-text" data-slot="sertifikat/mdaq-2025">certificate</span></li>
+          <li><span class="num">2025</span><span class="awards__name">1st Place · Statistics Essay Competition (FESMARO)</span><span class="awards__org">Universitas Negeri Malang</span><span class="awards__cert slot-text" data-slot="sertifikat/fesmaro-2025">certificate</span></li>
+          <li><span class="num">2025</span><span class="awards__name">Honorable Mention · International Green Scientific Competition (IGSC)</span><span class="awards__org">UNNES</span><span class="awards__cert slot-text" data-slot="sertifikat/igsc-2025">certificate</span></li>
+          <li><span class="num">2024</span><span class="awards__name">Gold Medal · IDEA FEST</span><span class="awards__org">Universitas Negeri Malang</span><span class="awards__cert slot-text" data-slot="sertifikat/ideafest-2024">certificate</span></li>
+          <li><span class="num">2024</span><span class="awards__name">2nd Place · Robofest Electro Modern Creative (EMC)</span><span class="awards__org">Politeknik Negeri Malang</span><span class="awards__cert slot-text" data-slot="sertifikat/robofest-2024">certificate</span></li>
+        </ol>
+      </div>
+    </section>
 
-            <!-- Project 07: Autonomous Environmental Monitoring Robot -->
-            <article class="spec-card" data-category="iot" id="project-card-autonomousrobot">
-              <div class="card-top-bar">
-                <span class="card-index">07</span>
-                <span class="card-category">UM RESEARCH GRANT</span>
-              </div>
-              <h3 class="card-title">Autonomous Environmental Robot</h3>
-              <p class="card-subtitle">Hazardous Gas Detection &amp; Mitigation</p>
-              <p class="card-description">
-                Unmanned ground robot equipped with multi-gas sensor arrays to detect hazardous emissions and support rapid environmental mitigation.
-              </p>
-              <div class="card-spec-table">
-                <div class="card-spec-row">
-                  <span class="cs-label">FUNDING</span>
-                  <span class="cs-value">UM Research Grant Awardee</span>
-                </div>
-                <div class="card-spec-row">
-                  <span class="cs-label">SYSTEM</span>
-                  <span class="cs-value">Autonomous Mobile Robotics</span>
-                </div>
-                <div class="card-spec-row">
-                  <span class="cs-label">SENSORS</span>
-                  <span class="cs-value">Hazardous Gas Detection</span>
-                </div>
-              </div>
-              <button type="button" class="btn btn-card-action open-dossier" data-project-id="autonomousrobot">
-                <span>READ FULL SPECIFICATION →</span>
-              </button>
-            </article>
-
-            <!-- Project 08: AIoT Smart Mobile Robot for Landfill Mapping -->
-            <article class="spec-card" data-category="iot" id="project-card-aiotrobot">
-              <div class="card-top-bar">
-                <span class="card-index">08</span>
-                <span class="card-category">UM RESEARCH GRANT</span>
-              </div>
-              <h3 class="card-title">AIoT Smart Mobile Robot</h3>
-              <p class="card-subtitle">Pollution Detection &amp; Landfill Spatial Mapping</p>
-              <p class="card-description">
-                Mobile robot combining Artificial Intelligence of Things (AIoT) with spatial mapping to chart pollution hotspots across landfill terrain.
-              </p>
-              <div class="card-spec-table">
-                <div class="card-spec-row">
-                  <span class="cs-label">FUNDING</span>
-                  <span class="cs-value">UM Research Grant Awardee</span>
-                </div>
-                <div class="card-spec-row">
-                  <span class="cs-label">STACK</span>
-                  <span class="cs-value">AIoT, C/C++, Python</span>
-                </div>
-                <div class="card-spec-row">
-                  <span class="cs-label">OUTPUT</span>
-                  <span class="cs-value">Spatial Pollution Mapping</span>
-                </div>
-              </div>
-              <button type="button" class="btn btn-card-action open-dossier" data-project-id="aiotrobot">
-                <span>READ FULL SPECIFICATION →</span>
-              </button>
-            </article>
+    <!-- ───────────────────────── TOOLKIT ───────────────────────── -->
+    <section class="section section--compact surface-light" id="toolkit" tabindex="-1" aria-labelledby="toolkit-title">
+      <div class="container">
+        <header class="section-head" data-diagonal>
+          <p class="eyebrow">Toolkit</p>
+          <h2 id="toolkit-title">What I work <em>with.</em></h2>
+        </header>
+        <div class="toolkit">
+          <div>
+            <h3>Programming</h3>
+            <p>C/C++, Python, visual programming, robotics programming, Arduino/ESP32, IoT systems, sensor integration, embedded systems, data processing and analysis.</p>
+          </div>
+          <div>
+            <h3>Web &amp; apps</h3>
+            <p>WordPress, HTML, CSS, Flutter/Dart, Laravel.</p>
+          </div>
+          <div>
+            <h3>Professional</h3>
+            <p>Research administration and coordination, teamwork, public speaking and technical presentations, scientific writing, project management, problem solving.</p>
+          </div>
+          <div>
+            <h3>Languages</h3>
+            <p>Indonesian (native), English (professional working proficiency), Japanese (basic).</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION DIVIDER -->
-    <div class="section-divider-line" aria-hidden="true"></div>
+    <!-- ───────────────────────── CONTACT ───────────────────────── -->
+    <section class="section contact surface-dark" id="contact" tabindex="-1" aria-labelledby="contact-title">
+      <div class="container">
+        <p class="eyebrow">Contact</p>
+        <h2 class="contact__title" id="contact-title">
+          Let’s build something
+          <span class="scribble-wrap scribble-wrap--under"><em>useful</em><svg class="scribble" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 15c30-8 62 4 96-3s66-6 96-1" /></svg></span>
+          together.
+        </h2>
+        <p class="contact__lead">Open to research collaboration, exchange programs, and internships.</p>
 
-    <!-- ======================================================================
-         SECTION 03: PROFILE, EDUCATION & INTERNATIONAL EXPOSURE
-         ====================================================================== -->
-    <section class="section profile-section" id="about" aria-label="Profile and Global Exposure">
-      <span id="profile" style="position: absolute; top: -80px; visibility: hidden;"></span>
-      <div class="asymmetric-grid">
-        <!-- Left Column -->
-        <div class="col-left">
-          <div class="sticky-side">
-            <div class="section-tag-row">
-              <span class="index-num">02</span>
-              <span class="section-tag">PROFILE &amp; TRACK</span>
-            </div>
-            <h2 class="section-heading">TRAINED IN MALANG.<br>TESTED ABROAD.</h2>
-            <p class="section-statement">
-              Combining a 3.94 GPA in Informatics Engineering with hands-on laboratory and robotics immersion in Japan and Malaysia.
-            </p>
-          </div>
+        <div class="contact__email">
+          <a class="contact__address" href="mailto:mukaaa.romah@gmail.com">mukaaa.romah@gmail.com</a>
+          <button class="btn btn--ghost btn--sm" type="button" data-copy="mukaaa.romah@gmail.com">Copy email</button>
         </div>
 
-        <!-- Right Column -->
-        <div class="col-right">
-          <div class="editorial-copy-block">
-            <p class="editorial-lead">
-              Informatics Engineering student at Universitas Negeri Malang specializing in web development, embedded IoT robotics, research administration, and programming instruction.
-            </p>
-            <p class="editorial-secondary">
-              Experienced in building websites with WordPress, HTML, CSS, Flutter/Dart, and Laravel, while managing administrative operations for university research teams and competing in international academic arenas. Ready to support OIA UM's digital services and global engagement.
-            </p>
-          </div>
-
-          <!-- 3-Column Architectural Spec Block (Oryzo Spec Column Style) -->
-          <div class="spec-columns-block">
-            <!-- Column 1: Universitas Negeri Malang -->
-            <div class="spec-column-card">
-              <div class="column-header">
-                <span class="col-num">TRACK 01</span>
-                <h3 class="col-title">UNIVERSITAS NEGERI MALANG</h3>
-              </div>
-              <div class="column-spec-table">
-                <div class="col-spec-row">
-                  <span class="csr-label">PERIOD</span>
-                  <span class="csr-value">2024 – Present</span>
-                </div>
-                <div class="col-spec-row">
-                  <span class="csr-label">DEGREE</span>
-                  <span class="csr-value">S1 Teknik Informatika</span>
-                </div>
-                <div class="col-spec-row">
-                  <span class="csr-label">GPA</span>
-                  <span class="csr-value highlight">3.94 / 4.00</span>
-                </div>
-                <div class="col-spec-row">
-                  <span class="csr-label">CORE FOCUS</span>
-                  <span class="csr-value">Programming, Robotics, IoT, Embedded Systems, Data Analysis</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Column 2: Kagoshima KOSEN, Japan -->
-            <div class="spec-column-card">
-              <div class="column-header">
-                <span class="col-num">TRACK 02</span>
-                <h3 class="col-title">KAGOSHIMA KOSEN, JAPAN</h3>
-              </div>
-              <div class="column-spec-table">
-                <div class="col-spec-row">
-                  <span class="csr-label">YEAR</span>
-                  <span class="csr-value">2026</span>
-                </div>
-                <div class="col-spec-row">
-                  <span class="csr-label">PROGRAM</span>
-                  <span class="csr-value">UM-GIE Short Term KOSEN Immersion</span>
-                </div>
-                <div class="col-spec-row">
-                  <span class="csr-label">SCOPE</span>
-                  <span class="csr-value">Advanced engineering learning, laboratory visits, and cross-cultural technical collaboration in Japan.</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Column 3: UiTM, Malaysia -->
-            <div class="spec-column-card">
-              <div class="column-header">
-                <span class="col-num">TRACK 03</span>
-                <h3 class="col-title">UiTM, MALAYSIA</h3>
-              </div>
-              <div class="column-spec-table">
-                <div class="col-spec-row">
-                  <span class="csr-label">YEAR</span>
-                  <span class="csr-value">2025</span>
-                </div>
-                <div class="col-spec-row">
-                  <span class="csr-label">PROGRAM</span>
-                  <span class="csr-value">Global Project-Based Learning (GPBL)</span>
-                </div>
-                <div class="col-spec-row">
-                  <span class="csr-label">SCOPE</span>
-                  <span class="csr-value">International collaborative engineering program building and programming a LEGO EV3 robotics system.</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <ul class="contact__links">
+          <li><a href="https://www.linkedin.com/in/mukaaromah/" target="_blank" rel="noopener">LinkedIn<svg class="link-scribble" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8c18-5 34 2 50-2s32-3 46 0" /></svg></a></li>
+          <li><a href="https://github.com/mukaaromaah" target="_blank" rel="noopener">GitHub<svg class="link-scribble" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8c18-5 34 2 50-2s32-3 46 0" /></svg></a></li>
+          <li><a href="https://www.instagram.com/mukaaromah_/" target="_blank" rel="noopener">Instagram<svg class="link-scribble" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8c18-5 34 2 50-2s32-3 46 0" /></svg></a></li>
+          <li><a href="assets/aistudio/CV_Mukaromah_OIA_f28ce201.pdf" target="_blank" rel="noopener" download="CV_Mukaromah.pdf">CV (PDF)<svg class="link-scribble" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8c18-5 34 2 50-2s32-3 46 0" /></svg></a></li>
+        </ul>
       </div>
-    </section>
 
-    <!-- SECTION DIVIDER -->
-    <div class="section-divider-line" aria-hidden="true"></div>
-
-    <!-- ======================================================================
-         SECTION 04: EXPERIENCE & LEADERSHIP (Full-Width Architectural Ledger)
-         ====================================================================== -->
-    <section class="section experience-section" id="experience" aria-label="Experience and Leadership">
-      <div class="asymmetric-grid">
-        <!-- Left Column -->
-        <div class="col-left">
-          <div class="sticky-side">
-            <div class="section-tag-row">
-              <span class="index-num">03</span>
-              <span class="section-tag">CAREER</span>
-            </div>
-            <h2 class="section-heading">OPERATIONAL<br>LEDGER.</h2>
-            <p class="section-statement">
-              Active responsibilities across classroom instruction, institutional research administration, and vocational mentoring.
-            </p>
-          </div>
+      <footer class="site-footer">
+        <div class="container site-footer__inner">
+          <p>© <span data-year>2026</span> Mukaromah</p>
+          <p>Malang, Indonesia</p>
         </div>
-
-        <!-- Right Column: Horizontal Ledger -->
-        <div class="col-right">
-          <div class="ledger-table">
-            <!-- Row 1 -->
-            <div class="ledger-row">
-              <div class="ledger-col-period">2026 – Present</div>
-              <div class="ledger-col-role">
-                <h3 class="role-title">Programming Instructor</h3>
-                <span class="role-org">New Primagama</span>
-              </div>
-              <div class="ledger-col-domain">Instruction</div>
-              <div class="ledger-col-desc">
-                Teaches visual and text-based programming to elementary students, turning computational logic into working projects.
-              </div>
-            </div>
-
-            <!-- Row 2 -->
-            <div class="ledger-row">
-              <div class="ledger-col-period">2025 – Present</div>
-              <div class="ledger-col-role">
-                <h3 class="role-title">General Secretary</h3>
-                <span class="role-org">Dewantara Research Team (DRT)</span>
-              </div>
-              <div class="ledger-col-domain">Governance</div>
-              <div class="ledger-col-desc">
-                Coordinates university-wide research administration, inter-division workflows, and national/international competition teams.
-              </div>
-            </div>
-
-            <!-- Row 3 -->
-            <div class="ledger-row">
-              <div class="ledger-col-period">2025 – Present</div>
-              <div class="ledger-col-role">
-                <h3 class="role-title">Research Initiative Member</h3>
-                <span class="role-org">LPPM Universitas Negeri Malang</span>
-              </div>
-              <div class="ledger-col-domain">Applied Research</div>
-              <div class="ledger-col-desc">
-                Contributes to institutional research grants, field sensor testing, and technical documentation at Universitas Negeri Malang.
-              </div>
-            </div>
-
-            <!-- Row 4 -->
-            <div class="ledger-row">
-              <div class="ledger-col-period">2024</div>
-              <div class="ledger-col-role">
-                <h3 class="role-title">Computer &amp; Network Engineering Tutor</h3>
-                <span class="role-org">Vocational High School (TKJ Partner)</span>
-              </div>
-              <div class="ledger-col-domain">Mentorship</div>
-              <div class="ledger-col-desc">
-                Delivered hands-on lab tutoring in network topology, routing, and hardware troubleshooting for vocational students.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION DIVIDER -->
-    <div class="section-divider-line" aria-hidden="true"></div>
-
-    <!-- ======================================================================
-         SECTION 05: RECOGNITION & AWARDS (7 Verified Distinctions)
-         ====================================================================== -->
-    <section class="section recognition-section" id="recognition" aria-label="Recognition &amp; Honors">
-      <div class="asymmetric-grid">
-        <!-- Left Column -->
-        <div class="col-left">
-          <div class="sticky-side">
-            <div class="section-tag-row">
-              <span class="index-num">04</span>
-              <span class="section-tag">MERIT</span>
-            </div>
-            <h2 class="section-heading">PROVEN ON<br>STAGE.</h2>
-            <p class="section-statement">
-              Seven national and institutional awards across application design, English scientific debate, statistical essays, and robotics.
-            </p>
-          </div>
-        </div>
-
-        <!-- Right Column: Numbered Table -->
-        <div class="col-right">
-          <div class="spec-table-container">
-            <!-- Row 01 -->
-            <div class="spec-table-row">
-              <div class="st-num">01</div>
-              <div class="st-rank">2ND PLACE</div>
-              <div class="st-comp">Qur'an Application Design Competition (MDAQ)</div>
-              <div class="st-host">MTQ Universitas Negeri Malang</div>
-              <div class="st-year">2026</div>
-            </div>
-
-            <!-- Row 02 -->
-            <div class="spec-table-row">
-              <div class="st-num">02</div>
-              <div class="st-rank">3RD PLACE</div>
-              <div class="st-comp">Scientific Debate on the Contents of the Qur'an in English</div>
-              <div class="st-host">MTQ Universitas Negeri Malang</div>
-              <div class="st-year">2026</div>
-            </div>
-
-            <!-- Row 03 -->
-            <div class="spec-table-row">
-              <div class="st-num">03</div>
-              <div class="st-rank highlight">1ST WINNER</div>
-              <div class="st-comp">Qur'an Application Design Competition (MDAQ)</div>
-              <div class="st-host">MTQ Universitas Negeri Malang</div>
-              <div class="st-year">2025</div>
-            </div>
-
-            <!-- Row 04 -->
-            <div class="spec-table-row">
-              <div class="st-num">04</div>
-              <div class="st-rank highlight">1ST WINNER</div>
-              <div class="st-comp">Statistics Essay Competition (FESMARO)</div>
-              <div class="st-host">Universitas Negeri Malang</div>
-              <div class="st-year">2025</div>
-            </div>
-
-            <!-- Row 05 -->
-            <div class="spec-table-row">
-              <div class="st-num">05</div>
-              <div class="st-rank">HONORABLE MENTION</div>
-              <div class="st-comp">International Green Scientific Competition (IGSC)</div>
-              <div class="st-host">UNNES</div>
-              <div class="st-year">2025</div>
-            </div>
-
-            <!-- Row 06 -->
-            <div class="spec-table-row">
-              <div class="st-num">06</div>
-              <div class="st-rank highlight">GOLD MEDAL</div>
-              <div class="st-comp">IDEA FEST Innovation Competition</div>
-              <div class="st-host">Universitas Negeri Malang</div>
-              <div class="st-year">2024</div>
-            </div>
-
-            <!-- Row 07 -->
-            <div class="spec-table-row">
-              <div class="st-num">07</div>
-              <div class="st-rank">2ND WINNER</div>
-              <div class="st-comp">Robofest Electro Modern Creative (EMC)</div>
-              <div class="st-host">Politeknik Negeri Malang</div>
-              <div class="st-year">2024</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION DIVIDER -->
-    <div class="section-divider-line" aria-hidden="true"></div>
-
-    <!-- ======================================================================
-         SECTION 06: TECHNICAL CAPABILITIES & LANGUAGES
-         ====================================================================== -->
-    <section class="section capabilities-section" id="capabilities" aria-label="Capabilities and Languages">
-      <div class="asymmetric-grid">
-        <!-- Left Column -->
-        <div class="col-left">
-          <div class="sticky-side">
-            <div class="section-tag-row">
-              <span class="index-num">05</span>
-              <span class="section-tag">CAPABILITIES</span>
-            </div>
-            <h2 class="section-heading">THE STACK.</h2>
-            <p class="section-statement">
-              No buzzwords. Only the languages, frameworks, microcontrollers, and workflows used in actual projects.
-            </p>
-          </div>
-        </div>
-
-        <!-- Right Column: 4 Architectural Blocks -->
-        <div class="col-right">
-          <div class="stack-grid">
-            <div class="stack-block">
-              <div class="stack-block-header">
-                <span class="sb-index">01</span>
-                <h3 class="sb-title">WEB &amp; APPLICATION DEVELOPMENT</h3>
-              </div>
-              <p class="sb-content">
-                WordPress, Semantic HTML5, Modern CSS3, Flutter / Dart, Laravel, Responsive UI
-              </p>
-            </div>
-
-            <div class="stack-block">
-              <div class="stack-block-header">
-                <span class="sb-index">02</span>
-                <h3 class="sb-title">PROGRAMMING, IOT &amp; ROBOTICS</h3>
-              </div>
-              <p class="sb-content">
-                C / C++, Python, Arduino / ESP32, IoT Systems, Sensor Integration, Embedded Systems, Robotics Programming, Visual Programming, Data Processing &amp; Analysis
-              </p>
-            </div>
-
-            <div class="stack-block">
-              <div class="stack-block-header">
-                <span class="sb-index">03</span>
-                <h3 class="sb-title">RESEARCH &amp; OPERATIONS</h3>
-              </div>
-              <p class="sb-content">
-                Research Administration &amp; Coordination, Scientific Writing, Public Speaking &amp; Technical Presentations, Project Management, Teamwork, Problem Solving
-              </p>
-            </div>
-
-            <div class="stack-block">
-              <div class="stack-block-header">
-                <span class="sb-index">04</span>
-                <h3 class="sb-title">LANGUAGES</h3>
-              </div>
-              <p class="sb-content">
-                Indonesian (Native) · English (Professional Working Proficiency) · Japanese (Basic Conversation)
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION DIVIDER -->
-    <div class="section-divider-line" aria-hidden="true"></div>
-
-    <!-- ======================================================================
-         SECTION 07: CONTACT & FOOTER (Left-Aligned, Zero Circular Portals)
-         ====================================================================== -->
-    <section class="section contact-section" id="contact" aria-label="Contact and Channels">
-      <div class="asymmetric-grid">
-        <!-- Left Column (Cols 1–5) -->
-        <div class="col-left contact-col-left">
-          <div class="sticky-side">
-            <div class="section-tag-row">
-              <span class="index-num">06</span>
-              <span class="section-tag">DISPATCH</span>
-            </div>
-            <h2 class="section-heading">PUT IT<br>TO WORK.</h2>
-            <p class="section-statement">
-              Available for OIA UM digital services, international engagement, web development, and research collaboration.
-            </p>
-          </div>
-        </div>
-
-        <!-- Right Column (Cols 6–12) -->
-        <div class="col-right contact-col-right">
-          <!-- Architectural Contact Rows -->
-          <div class="contact-spec-rows">
-            <div class="contact-row">
-              <div class="cr-label">EMAIL</div>
-              <div class="cr-value" id="email-address">mukaaa.romah@gmail.com</div>
-              <div class="cr-action">
-                <button type="button" class="btn btn-sharp-copy" id="btn-copy-email">
-                  <span>COPY EMAIL</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="contact-row">
-              <div class="cr-label">PHONE / WHATSAPP</div>
-              <div class="cr-value" id="phone-number">+62 857-3022-0374</div>
-              <div class="cr-action">
-                <button type="button" class="btn btn-sharp-copy" id="btn-copy-phone">
-                  <span>COPY NUMBER</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="contact-row">
-              <div class="cr-label">ADDRESS</div>
-              <div class="cr-value">14A Bantaran Indah St., Malang City, Indonesia</div>
-              <div class="cr-action">
-                <span class="cr-static-note">EAST JAVA, ID</span>
-              </div>
-            </div>
-
-            <div class="contact-row">
-              <div class="cr-label">CURRICULUM VITAE</div>
-              <div class="cr-value">CV_Mukaromah_OIA.pdf</div>
-              <div class="cr-action">
-                <a href="assets/aistudio/CV_Mukaromah_OIA_f28ce201.pdf" target="_blank" rel="noopener noreferrer" download="CV_Mukaromah_OIA.pdf" class="btn btn-sharp-copy">
-                  <span>DOWNLOAD PDF ↗</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- External Links & Return -->
-          <div class="contact-links-bar">
-            <div class="external-links">
-              <a href="https://www.linkedin.com/in/mukaaromah/" target="_blank" rel="noopener noreferrer" class="ext-link">LINKEDIN ↗</a>
-              <a href="https://github.com/mukaaromaah" target="_blank" rel="noopener noreferrer" class="ext-link">GITHUB ↗</a>
-              <a href="https://www.instagram.com/mukaaromah_/" target="_blank" rel="noopener noreferrer" class="ext-link">INSTAGRAM ↗</a>
-              <a href="https://um.ac.id" target="_blank" rel="noopener noreferrer" class="ext-link">UNIVERSITAS NEGERI MALANG ↗</a>
-            </div>
-            <button type="button" class="btn btn-sharp-top" id="btn-back-to-top">
-              <span>BACK TO TOP ↑</span>
-            </button>
-          </div>
-
-          <!-- Bottom Footer Row -->
-          <div class="footer-meta-row">
-            <span class="f-copyright">© 2026 MUKAROMAH. ARCHITECTURAL PORTFOLIO.</span>
-            <span class="f-spec">SYSTEM: S1 INFORMATICS ENGINEERING · GPA 3.94/4.00</span>
-          </div>
-        </div>
-      </div>
+      </footer>
     </section>
   </main>
 
-  <!-- ========================================================================
-       PROJECT DETAIL SPECIFICATION MODAL (Sharp Architectural)
-       ======================================================================== -->
-  <dialog class="spec-modal" id="project-modal" aria-labelledby="modal-title" aria-modal="true">
-    <div class="spec-modal-shell">
-      <div class="modal-header">
-        <div class="modal-header-meta">
-          <span class="modal-index" id="modal-project-id">00</span>
-          <span class="modal-sep">/</span>
-          <span class="modal-category" id="modal-category">SPECIFICATION</span>
-        </div>
-        <button type="button" class="modal-close-btn" id="modal-close" aria-label="Close Specification">
-          [ESC / CLOSE ✕]
-        </button>
-      </div>
-
-      <div class="modal-body">
-        <h2 class="modal-title" id="modal-title">Project Title</h2>
-        <p class="modal-subtitle" id="modal-subtitle">Project Subtitle</p>
-
-        <div class="modal-spec-grid">
-          <div class="modal-spec-item">
-            <span class="ms-label">ROLE</span>
-            <span class="ms-val" id="modal-role">-</span>
-          </div>
-          <div class="modal-spec-item">
-            <span class="ms-label">STATUS</span>
-            <span class="ms-val" id="modal-status">-</span>
-          </div>
-        </div>
-
-        <div class="modal-section-title">SYSTEM ARCHITECTURE &amp; SCOPE</div>
-        <p class="modal-desc" id="modal-description">Description content goes here.</p>
-
-        <div class="modal-section-title">KEY DELIVERABLES &amp; EMPIRICAL RESULTS</div>
-        <ul class="modal-highlights" id="modal-highlights">
-          <!-- Dynamic -->
-        </ul>
-
-        <div class="modal-section-title">DEPLOYED STACK &amp; SPECIFICATIONS</div>
-        <div class="modal-tags" id="modal-tags">
-          <!-- Dynamic -->
-        </div>
-      </div>
+  <!-- Transition 3 · Clip Reveal (case study) -->
+  <dialog id="case-study" class="cs" aria-labelledby="cs-title">
+    <div class="cs__bar">
+      <p class="cs__crumb">Selected work</p>
+      <button class="cs__close" type="button" autofocus>Close <span aria-hidden="true">✕</span></button>
     </div>
+    <div class="cs__body"></div>
   </dialog>
 
-  <!-- Sharp Rectangular Toast -->
-  <div class="sharp-toast" id="toast" role="status" aria-live="polite">
-    <span class="toast-indicator">■</span>
-    <span class="toast-message" id="toast-message">COPIED TO CLIPBOARD</span>
-  </div>
+  <p class="toast" role="status" aria-live="polite"></p>
 
-  <!-- Three.js Library for 3D Articulated Rover Robot -->
-  <script type="module">
-    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-    window.THREE = THREE;
-    window.dispatchEvent(new CustomEvent('three-ready'));
-  </script>
-  <script src="scripts/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="scripts/projects.js" defer></script>
+  <script src="scripts/main.js" defer></script>
 </body>
 </html>

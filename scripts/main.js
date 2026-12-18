@@ -1,1617 +1,472 @@
-/**
- * MUKAROMAH PERSONAL PORTFOLIO — ORYZO.AI ARCHITECTURAL CORE
- * Preserved: 3D Relativistic Lunar Celestial Engine & Custom Moon Shader
- * Architecture: Asymmetric 12-Column Swiss Grid, Stark Contrast, Anti-AI Slop
- */
+/* ==========================================================================
+   Mukaromah — motion system
+   One pattern, one job:
+     7 Logo Cover      → first-visit intro
+     3 Clip Reveal     → opening a case study (expands from the clicked card)
+     4 Fade & Sweep    → navbar jumps (header stays put)
+     6 Diagonal + Blur → section headings
+     5 Color Stack     → experience cards
+     1 Bending Images  → photo strips, bent by scroll velocity
+     2 Scribble        → hand-drawn marks on key words and contact links
+   Shared language: power4.inOut (≈ cubic-bezier(0.76, 0, 0.24, 1)) for big moves,
+   expo.out for small ones. Everything degrades to instant/static without GSAP
+   or with prefers-reduced-motion.
+   ========================================================================== */
+(() => {
+  'use strict';
 
-document.addEventListener('DOMContentLoaded', () => {
-  // ==========================================================================
-  // 1. PROJECT SPECIFICATION DATA (8 Verified Projects & Research Grants)
-  // ==========================================================================
-  const projectsData = {
-    spektrum: {
-      index: '01',
-      title: 'Spektrum Teknologi',
-      subtitle: 'Corporate Profile & Service Hierarchy',
-      category: 'WEB ARCHITECTURE · ACADEMIC',
-      status: 'Production Ready',
-      role: 'Web Developer & Information Architect',
-      tags: ['HTML5 & Semantic CSS3', 'Responsive Layout', 'Corporate Branding', 'Information Architecture'],
-      description: 'Company profile architecture built to present corporate engineering services and client communication channels without clutter. Designed with strict accessibility, zero layout shifts, and semantic clarity.',
-      highlights: [
-        'Structured multi-tier service hierarchy tailored for corporate technical inquiries.',
-        'Engineered responsive layouts with optimized asset delivery and zero layout shifts.',
-        'Implemented semantic HTML5 markup compliant with modern web accessibility guidelines.',
-        'Configured clear contact endpoints and direct client communication channels.'
-      ]
-    },
-    eksas: {
-      index: '02',
-      title: 'Eksas Bakes',
-      subtitle: 'Artisanal Bakery & Product Catalog',
-      category: 'COMMERCIAL FRONTEND · SHOWCASE',
-      status: 'Client & Class Showcase',
-      role: 'Frontend Designer & Developer',
-      tags: ['Frontend UI', 'Product Catalog', 'Responsive Layout', 'Customer Inquiry Flow'],
-      description: 'Digital storefront and product catalog designed for an artisanal bakery. Built to make browsing pastries, viewing ingredient highlights, and placing inquiries effortless.',
-      highlights: [
-        'Designed an inviting product showcase highlighting daily and seasonal bakery creations.',
-        'Structured clear product descriptions, ingredient highlights, and serving notes.',
-        'Integrated a frictionless customer inquiry flow connecting buyers directly with the bakery.',
-        'Optimized visual layout and imagery for rapid loading across mobile browsers.'
-      ]
-    },
-    ismee: {
-      index: '03',
-      title: 'Supit Urang Methane & Air Quality System',
-      subtitle: 'ISMEE 2025 International Symposium Paper (Hosted by UPI)',
-      category: 'INTERNATIONAL SYMPOSIUM · PRESENTED',
-      status: 'Published & Presented (2025)',
-      role: 'Presenter & Co-Author',
-      tags: ['Multi-Sensor Telemetry', 'Methane Detection', 'Supit Urang Landfill', 'ISMEE 2025'],
-      description: 'Empirical multi-sensor system measuring methane concentration and ambient air quality across the Supit Urang landfill. Co-authored, documented, and presented in English at ISMEE 2025.',
-      highlights: [
-        'Evaluated empirical effectiveness of multi-sensor arrays for methane (CH4) and ambient air quality tracking in landfill zones.',
-        'Conducted field data acquisition and sensor calibration at the Supit Urang Landfill in Malang.',
-        'Synthesized statistical telemetry results into peer-reviewed scientific documentation.',
-        'Delivered an oral technical presentation in English at the ISMEE 2025 international symposium.'
-      ]
-    },
-    airquality: {
-      index: '04',
-      title: 'Landfill Air Quality Mobile Monitor',
-      subtitle: 'Mobile Telemetry & Gas Exposure Interface',
-      category: 'MOBILE & IOT SYSTEMS',
-      status: 'Hardware & Mobile Prototype',
-      role: 'Mobile UI & IoT Telemetry Developer',
-      tags: ['Flutter / Dart', 'Environmental IoT', 'Sensor Data Stream', 'Landfill Telemetry'],
-      description: 'Mobile telemetry interface translating raw landfill gas sensor streams into real-time environmental safety indicators for field operators and researchers.',
-      highlights: [
-        'Integrated real-time sensor telemetry streams with a responsive mobile user interface.',
-        'Built clear environmental health indicators for landfill gas and particulate matter levels.',
-        'Designed an ergonomic mobile layout enabling field researchers to monitor air trends at a glance.',
-        'Verified data transmission reliability between embedded hardware and mobile client views.'
-      ]
-    },
-    bigdata: {
-      index: '05',
-      title: 'Big Data Web Pipeline',
-      subtitle: 'Analytical Preprocessing & Web Visualization',
-      category: 'DATA RESEARCH TEAM',
-      status: 'Active Team Research',
-      role: 'Data Researcher & Web Contributor',
-      tags: ['Data Preprocessing', 'Python', 'Web-Based Big Data', 'Analytical Visualization'],
-      description: 'Collaborative web-based big data research project handling large-scale dataset preprocessing, structuring, and analytical visualization for institutional research.',
-      highlights: [
-        'Executed data collection, cleaning, and normalization across web-based datasets.',
-        'Collaborated within the Data Research Team to validate analytical models and metrics.',
-        'Structured interactive web visualizations to communicate complex statistical patterns clearly.',
-        'Maintained reproducible technical documentation for ongoing institutional research.'
-      ]
-    },
-    smartweighing: {
-      index: '06',
-      title: 'Smart Weighing Waste System',
-      subtitle: 'Circular Economy Telemetry & Hardware Node',
-      category: 'RESEARCH GRANT AWARDEE · UM',
-      status: 'UM Research Grant Awardee',
-      role: 'Research Grant Awardee & IoT Engineer',
-      tags: ['Arduino / ESP32', 'IoT Integration', 'Smart Weighing', 'Circular Economy'],
-      description: 'IoT-integrated weighing station engineered to track waste mass and material flow in support of circular economy infrastructure at Universitas Negeri Malang.',
-      highlights: [
-        'Interfaced precision load-cell sensors with ESP32/Arduino microcontrollers for automated waste measurement.',
-        'Implemented IoT cloud synchronization to log categorized waste metrics in real time.',
-        'Supported circular economy workflows by providing verifiable quantitative waste recovery data.',
-        'Coordinated grant documentation, hardware prototyping, and empirical validation.'
-      ]
-    },
-    autonomousrobot: {
-      index: '07',
-      title: 'Autonomous Environmental Monitoring Robot',
-      subtitle: 'Hazardous Gas Detection & Unmanned Mitigation',
-      category: 'RESEARCH GRANT AWARDEE · UM',
-      status: 'UM Research Grant Awardee',
-      role: 'Research Grant Awardee & Robotics Developer',
-      tags: ['Robotics Programming', 'Autonomous Navigation', 'Hazardous Gas Sensors', 'Embedded C/C++'],
-      description: 'Unmanned ground robot equipped with multi-gas sensor arrays to detect hazardous emissions and support rapid environmental mitigation in hazardous zones.',
-      highlights: [
-        'Programmed autonomous navigation and obstacle-avoidance routines on embedded microcontrollers.',
-        'Integrated multi-gas sensor arrays for continuous detection of hazardous environmental emissions.',
-        'Engineered wireless telemetry reporting to keep operators safe outside hazardous perimeters.',
-        'Validated robotic mobility and sensor accuracy across simulated and field environments.'
-      ]
-    },
-    aiotrobot: {
-      index: '08',
-      title: 'AIoT Smart Mobile Robot for Landfill Mapping',
-      subtitle: 'Artificial Intelligence of Things & Spatial Hotspot Mapping',
-      category: 'RESEARCH GRANT AWARDEE · UM',
-      status: 'UM Research Grant Awardee',
-      role: 'Research Grant Awardee & AIoT Researcher',
-      tags: ['AIoT Systems', 'Mobile Robotics', 'Pollution Detection', 'Landfill Spatial Mapping'],
-      description: 'Mobile robot combining Artificial Intelligence of Things (AIoT) with spatial mapping to chart pollution hotspots across landfill terrain.',
-      highlights: [
-        'Combined embedded sensor fusion with AIoT data processing for automated pollution classification.',
-        'Mapped spatial distribution of pollutants across landfill terrains using mobile robotic telemetry.',
-        'Streamlined data pipelines from onboard microcontroller nodes to analytical mapping views.',
-        'Contributed to technical grant reporting, experimental design, and cross-division coordination.'
-      ]
-    }
-  };
+  const root = document.documentElement;
+  const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+  const gsap = window.gsap;
+  const ST = window.ScrollTrigger;
+  const HAS_GSAP = Boolean(gsap && ST);
+  const motionOK = () => HAS_GSAP && !reduceMQ.matches;
+  if (HAS_GSAP) gsap.registerPlugin(ST);
 
-  // ==========================================================================
-  // 2. PROJECT FILTERING LOGIC (Sharp Architectural Tabs)
-  // ==========================================================================
-  const filterTabs = document.querySelectorAll('.filter-tab');
-  const specCards = document.querySelectorAll('.spec-card');
+  const EASE = 'power4.inOut';
+  const EASE_OUT = 'expo.out';
 
-  filterTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const filter = tab.getAttribute('data-filter');
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+  const main = $('#main');
+  const headerH = () => parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 72;
+  const introPending = () => root.classList.contains('intro-pending');
 
-      filterTabs.forEach((t) => {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
-
-      specCards.forEach((card) => {
-        const cat = card.getAttribute('data-category');
-        if (filter === 'all' || cat === filter) {
-          card.style.display = 'flex';
-          requestAnimationFrame(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          });
-        } else {
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(8px)';
-          setTimeout(() => {
-            if (tab.classList.contains('active') && filter !== 'all' && cat !== filter) {
-              card.style.display = 'none';
-            }
-          }, 180);
-        }
-      });
-    });
-  });
-
-  // ==========================================================================
-  // 3. PROJECT DETAIL SPECIFICATION MODAL (<dialog>)
-  // ==========================================================================
-  const modal = document.getElementById('project-modal');
-  const modalId = document.getElementById('modal-project-id');
-  const modalCategory = document.getElementById('modal-category');
-  const modalTitle = document.getElementById('modal-title');
-  const modalSubtitle = document.getElementById('modal-subtitle');
-  const modalRole = document.getElementById('modal-role');
-  const modalStatus = document.getElementById('modal-status');
-  const modalDesc = document.getElementById('modal-description');
-  const modalHighlights = document.getElementById('modal-highlights');
-  const modalTags = document.getElementById('modal-tags');
-  const modalClose = document.getElementById('modal-close');
-
-  document.querySelectorAll('.open-dossier').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const pId = btn.getAttribute('data-project-id');
-      const data = projectsData[pId];
-      if (!data || !modal) return;
-
-      if (modalId) modalId.textContent = data.index || '00';
-      if (modalCategory) modalCategory.textContent = data.category || 'SPECIFICATION';
-      if (modalTitle) modalTitle.textContent = data.title;
-      if (modalSubtitle) modalSubtitle.textContent = data.subtitle;
-      if (modalRole) modalRole.textContent = data.role;
-      if (modalStatus) modalStatus.textContent = data.status;
-      if (modalDesc) modalDesc.textContent = data.description;
-
-      if (modalHighlights) {
-        modalHighlights.innerHTML = '';
-        data.highlights.forEach((h) => {
-          const li = document.createElement('li');
-          li.textContent = h;
-          modalHighlights.appendChild(li);
-        });
-      }
-
-      if (modalTags) {
-        modalTags.innerHTML = '';
-        data.tags.forEach((tag) => {
-          const span = document.createElement('span');
-          span.className = 'modal-tag';
-          span.textContent = tag;
-          modalTags.appendChild(span);
-        });
-      }
-
-      if (typeof modal.showModal === 'function') {
-        modal.showModal();
-        document.body.style.overflow = 'hidden';
-      }
-    });
-  });
-
-  function closeModal() {
-    if (modal && typeof modal.close === 'function') {
-      modal.close();
-      document.body.style.overflow = '';
-    }
+  // Progressive enhancement fallback for Popover API in older browsers
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js').catch(() => {});
   }
 
-  if (modalClose) {
-    modalClose.addEventListener('click', closeModal);
+  /* ---------- Small utilities ---------- */
+  $$('[data-year]').forEach((n) => { n.textContent = String(new Date().getFullYear()); });
+
+  const toastEl = $('.toast');
+  let toastTimer;
+  function toast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2200);
   }
 
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      const rect = modal.getBoundingClientRect();
-      const isInDialog = (
-        rect.top <= e.clientY &&
-        e.clientY <= rect.top + rect.height &&
-        rect.left <= e.clientX &&
-        e.clientX <= rect.left + rect.width
-      );
-      if (!isInDialog) closeModal();
-    });
-
-    modal.addEventListener('cancel', () => {
-      document.body.style.overflow = '';
-    });
-  }
-
-  // ==========================================================================
-  // 4. CLIPBOARD COPY HANDLER WITH SHARP TOAST
-  // ==========================================================================
-  const copyEmailBtn = document.getElementById('btn-copy-email');
-  const copyPhoneBtn = document.getElementById('btn-copy-phone');
-  const toast = document.getElementById('toast');
-  const toastMessage = document.getElementById('toast-message');
-  let toastTimer = null;
-
-  async function copyToClipboard(text, label) {
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-copy]');
+    if (!btn) return;
     try {
-      await navigator.clipboard.writeText(text);
-      triggerToast(`${label} COPIED: ${text}`);
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      toast('Email copied');
     } catch {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      triggerToast(`${label} COPIED: ${text}`);
+      toast('Could not copy. Please select the address instead.');
     }
-  }
-
-  function triggerToast(msg) {
-    if (!toast) return;
-    if (toastMessage) toastMessage.textContent = msg;
-    toast.classList.add('show');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.remove('show');
-    }, 3000);
-  }
-
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener('click', () => {
-      copyToClipboard('mukaaa.romah@gmail.com', 'EMAIL');
-    });
-  }
-
-  if (copyPhoneBtn) {
-    copyPhoneBtn.addEventListener('click', () => {
-      copyToClipboard('+62 857-3022-0374', 'PHONE');
-    });
-  }
-
-  // ==========================================================================
-  // 5. BACK TO TOP HANDLER
-  // ==========================================================================
-  const backToTopBtn = document.getElementById('btn-back-to-top');
-  if (backToTopBtn) {
-    backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-
-  // ==========================================================================
-  // 6. MOBILE NAVIGATION DRAWER
-  // ==========================================================================
-  const mobileToggle = document.getElementById('mobile-toggle');
-  const mobileDrawer = document.getElementById('mobile-nav-drawer');
-  const mobileNavItems = document.querySelectorAll('.mobile-nav-item, .mobile-cv-btn, .mobile-glass-item, .mobile-glass-drawer a');
-
-  function openDrawer() {
-    if (!mobileDrawer || !mobileToggle) return;
-    mobileDrawer.classList.add('open');
-    mobileToggle.classList.add('open');
-    mobileToggle.setAttribute('aria-expanded', 'true');
-    mobileDrawer.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeDrawer() {
-    if (!mobileDrawer || !mobileToggle) return;
-    mobileDrawer.classList.remove('open');
-    mobileToggle.classList.remove('open');
-    mobileToggle.setAttribute('aria-expanded', 'false');
-    mobileDrawer.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  if (mobileToggle) {
-    mobileToggle.addEventListener('click', () => {
-      if (mobileDrawer && mobileDrawer.classList.contains('open')) {
-        closeDrawer();
-      } else {
-        openDrawer();
-      }
-    });
-  }
-
-  mobileNavItems.forEach((item) => {
-    item.addEventListener('click', closeDrawer);
   });
 
-  // ==========================================================================
-  // 7. ACTIVE NAVIGATION & SCROLL TRACKING
-  // ==========================================================================
-  const topNav = document.getElementById('top-nav');
-  const navItems = document.querySelectorAll('.nav-links .nav-item, .nav-glass-links a');
-  const trackedSections = document.querySelectorAll('main section[id]');
-
-  let globalScrollProgress = 0;
-  let heroDiveProgress = 0;
-
-  function onScroll() {
-    const scrollY = window.scrollY || window.pageYOffset;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    globalScrollProgress = Math.max(0, Math.min(1, scrollY / maxScroll));
-    heroDiveProgress = Math.max(0, Math.min(1, scrollY / (window.innerHeight * 1.1)));
-
-    if (topNav) {
-      topNav.classList.toggle('scrolled', scrollY > 20);
-    }
+  /* ---------- 7 · Logo Cover intro ---------- */
+  function heroReveal() {
+    const tl = gsap.timeline();
+    tl.from($$('.hero [data-line] > span'), { yPercent: 110, duration: 0.9, stagger: 0.07, ease: EASE_OUT })
+      .fromTo('.hero__portrait',
+        { clipPath: 'inset(100% 0% 0% 0% round 14px)' },
+        { clipPath: 'inset(0% 0% 0% 0% round 14px)', duration: 1, ease: EASE, clearProps: 'clipPath' }, 0)
+      .from('.fact', { opacity: 0, y: 16, duration: 0.6, stagger: 0.05, ease: EASE_OUT, clearProps: 'opacity,transform' }, 0.3);
+    return tl;
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  function runIntro() {
+    if (!introPending()) return;
+    const intro = $('.intro');
+    if (!motionOK() || !intro) { root.classList.remove('intro-pending'); return; }
 
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        navItems.forEach((link) => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-        });
-      }
-    });
-  }, {
-    root: null,
-    rootMargin: '-30% 0px -50% 0px',
-    threshold: 0
+    const marks = $$('.mono circle, .mono path', intro);
+    const finish = () => {
+      root.classList.remove('intro-pending');
+      try { sessionStorage.setItem('mk-intro', '1'); } catch { /* private mode */ }
+      gsap.set(intro, { clearProps: 'all' });
+    };
+
+    const tl = gsap.timeline({ onComplete: finish });
+    tl.set(marks, { strokeDasharray: 1, strokeDashoffset: 1 })
+      .to(marks, { strokeDashoffset: 0, duration: 0.55, stagger: 0.1, ease: 'power2.inOut' })
+      .from('.intro__word', { opacity: 0, y: 8, duration: 0.45, ease: EASE_OUT }, 0.3)
+      .to(intro, { yPercent: -100, duration: 0.7, ease: EASE }, '+=0.1')
+      .add(heroReveal(), '-=0.35');
+
+    const skip = () => tl.progress(1);
+    intro.addEventListener('click', skip, { once: true });
+    addEventListener('keydown', skip, { once: true });
+  }
+
+  /* ---------- 4 · Fade & Sweep for navbar jumps ---------- */
+  const sweep = $('.sweep');
+  const mobileMenu = $('#mobile-menu');
+  let sweeping = false;
+
+  function navigateTo(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    if (mobileMenu && mobileMenu.matches(':popover-open')) mobileMenu.hidePopover();
+
+    if (!motionOK()) {
+      target.scrollIntoView({ behavior: reduceMQ.matches ? 'auto' : 'smooth', block: 'start' });
+      target.focus({ preventScroll: true });
+      return;
+    }
+    if (sweeping) return;
+    sweeping = true;
+
+    gsap.timeline({ onComplete: () => { sweeping = false; gsap.set(sweep, { visibility: 'hidden' }); } })
+      .set(sweep, { visibility: 'visible', x: 0, xPercent: -100 })
+      .to(main, { opacity: 0, duration: 0.3, ease: 'power2.out' }, 0)
+      .to(sweep, { xPercent: 0, duration: 0.42, ease: 'power3.in' }, 0.05)
+      .add(() => {
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
+        target.focus({ preventScroll: true });
+        ST.update();
+      })
+      .to(sweep, { xPercent: 100, duration: 0.5, ease: 'power3.out' })
+      .fromTo(main, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: EASE_OUT, clearProps: 'opacity,transform' }, '<0.08');
+  }
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[data-nav]');
+    if (!link) return;
+    const id = (link.getAttribute('href') || '').replace(/^#/, '');
+    if (!id || id.includes('/')) return;
+    e.preventDefault();
+    navigateTo(id);
   });
 
-  trackedSections.forEach((sec) => sectionObserver.observe(sec));
-
-  // ==========================================================================
-  // 8. 3D WEBGL LUNAR CELESTIAL ENGINE & 3D ROVER ROBOT STAGE
-  // ==========================================================================
-  initLunarBlackholeEngine();
-  initRoverRobotStage();
-
-  function initLunarBlackholeEngine() {
-    const glCanvas = document.getElementById('space-webgl-canvas');
-    const hudCanvas = document.getElementById('space-hud-canvas');
-    const moonImgEl = document.getElementById('moon-texture-source');
-    const wrapEl = document.querySelector('.space-canvas-wrap');
-
-    if (!glCanvas) return;
-
-    // Pointer & Interactive 3D Moon Drag State
-    const pointer = {
-      tx: 0,
-      ty: 0,
-      x: 0,
-      y: 0,
-      screenX: -9999,
-      screenY: -9999,
-      smoothScreenX: -9999,
-      smoothScreenY: -9999,
-      active: 0
-    };
-
-    const moonDrag = {
-      isDragging: false,
-      lastX: 0,
-      lastY: 0,
-      rotY: 0,
-      rotX: 0,
-      velY: 0,
-      velX: 0
-    };
-
-    window.addEventListener('pointermove', (e) => {
-      pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2.0;
-      pointer.ty = (e.clientY / window.innerHeight - 0.5) * 2.0;
-      pointer.screenX = e.clientX;
-      pointer.screenY = e.clientY;
-      pointer.active = 1;
-
-      if (moonDrag.isDragging) {
-        const dx = e.clientX - moonDrag.lastX;
-        const dy = e.clientY - moonDrag.lastY;
-        moonDrag.lastX = e.clientX;
-        moonDrag.lastY = e.clientY;
-        moonDrag.velY = dx * 0.008;
-        moonDrag.velX = dy * 0.006;
-        moonDrag.rotY += moonDrag.velY;
-        moonDrag.rotX = Math.max(-0.85, Math.min(0.85, moonDrag.rotX + moonDrag.velX));
-      }
-    }, { passive: true });
-
-    window.addEventListener('pointerleave', () => {
-      pointer.active = 0;
-      moonDrag.isDragging = false;
-    }, { passive: true });
-
-    if (wrapEl) {
-      wrapEl.addEventListener('pointerdown', (e) => {
-        moonDrag.isDragging = true;
-        moonDrag.lastX = e.clientX;
-        moonDrag.lastY = e.clientY;
-      });
-    }
-
-    window.addEventListener('pointerup', () => {
-      moonDrag.isDragging = false;
-    }, { passive: true });
-
-    // Viewport sizing
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-
-    const gl = glCanvas.getContext('webgl', {
-      alpha: false,
-      antialias: false,
-      depth: false,
-      stencil: false,
-      powerPreference: 'high-performance'
+  /* ---------- 6 · Diagonal clip + blur on section headings ---------- */
+  function initDiagonalHeads() {
+    $$('[data-diagonal]').forEach((head) => {
+      const title = $('h2', head);
+      gsap.timeline({ scrollTrigger: { trigger: head, start: 'top 82%', toggleActions: 'play none none none' } })
+        .fromTo(head,
+          { clipPath: 'polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)' },
+          { clipPath: 'polygon(0% 0%, 100% 0%, 100% 75%, 0% 45%)', duration: 0.38, ease: 'power3.in' })
+        .to(head, { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', duration: 0.42, ease: 'power3.out' })
+        .fromTo(title,
+          { filter: 'blur(12px)', opacity: 0, y: 16 },
+          { filter: 'blur(0px)', opacity: 1, y: 0, duration: 0.8, ease: EASE_OUT, clearProps: 'filter,opacity,transform' }, 0.3)
+        .set(head, { clearProps: 'clipPath' });
     });
-
-    const ctx2d = hudCanvas ? hudCanvas.getContext('2d') : null;
-
-    function resizeCanvases() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-
-      glCanvas.width = Math.floor(width * dpr);
-      glCanvas.height = Math.floor(height * dpr);
-      if (hudCanvas) {
-        hudCanvas.width = Math.floor(width * dpr);
-        hudCanvas.height = Math.floor(height * dpr);
-      }
-
-      if (gl) {
-        gl.viewport(0, 0, glCanvas.width, glCanvas.height);
-      }
-    }
-
-    window.addEventListener('resize', resizeCanvases, { passive: true });
-    resizeCanvases();
-
-    // ========================================================================
-    // WEBGL SHADER COMPILATION (Relativistic HoleLight + 3D Textured Moon Sphere)
-    // ========================================================================
-    let program = null;
-    let uniforms = {};
-    let moonTexture = null;
-    let hasMoonTex = 0.0;
-
-    if (gl) {
-      const vsSource = `
-        attribute vec2 aPos;
-        varying vec2 vUv;
-        void main() {
-          vUv = aPos * 0.5 + 0.5;
-          gl_Position = vec4(aPos, 0.0, 1.0);
-        }
-      `;
-
-      const fsSource = `
-        precision highp float;
-        varying vec2 vUv;
-
-        uniform vec2 uRes;
-        uniform float uTime;
-        uniform vec2 uCenter;
-        uniform float uSize;
-        uniform float uTilt;
-        uniform float uIncl;
-        uniform vec2 uGap;
-        uniform float uDive;
-        uniform float uScroll;
-        uniform vec2 uPointer;
-        uniform vec2 uMoonRot;
-        uniform sampler2D uMoonTex;
-        uniform float uHasMoonTex;
-        uniform float uMoonAlpha;
-
-        #define PI 3.14159265359
-
-        float sq(float x) { return x * x; }
-
-        mat2 rot(float a) {
-          float c = cos(a), s = sin(a);
-          return mat2(c, -s, s, c);
-        }
-
-        float hash21(vec2 p) {
-          p = fract(p * vec2(123.34, 456.21));
-          p += dot(p, p + 45.32);
-          return fract(p.x * p.y);
-        }
-
-        float vnoise(vec2 p) {
-          vec2 i = floor(p);
-          vec2 f = fract(p);
-          vec2 u = f * f * (3.0 - 2.0 * f);
-          return mix(
-            mix(hash21(i), hash21(i + vec2(1.0, 0.0)), u.x),
-            mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x),
-            u.y
-          );
-        }
-
-        float fbm(vec2 p) {
-          float v = 0.0;
-          float a = 0.5;
-          mat2 m = mat2(0.8, 0.6, -0.6, 0.8);
-          for (int i = 0; i < 4; i++) {
-            v += a * vnoise(p);
-            p = m * p * 2.03 + vec2(17.1, 31.7);
-            a *= 0.5;
-          }
-          return v;
-        }
-
-        vec3 rotate3D(vec3 n, float ay, float ax) {
-          float cx = cos(ax), sx = sin(ax);
-          vec3 r1 = vec3(n.x, n.y * cx - n.z * sx, n.y * sx + n.z * cx);
-          float cy = cos(ay), sy = sin(ay);
-          return vec3(r1.x * cy + r1.z * sy, r1.y, -r1.x * sy + r1.z * cy);
-        }
-
-        vec3 sampleLunarSurface(vec3 nRot) {
-          vec2 discCenter = vec2(0.502, 0.515);
-          float discRadius = 0.285;
-
-          vec3 w = pow(abs(nRot), vec3(4.5));
-          w /= max(w.x + w.y + w.z, 1e-4);
-
-          vec2 uvZ = discCenter + vec2(nRot.x, -nRot.y) * discRadius;
-          vec2 uvX = discCenter + vec2(nRot.z, -nRot.y) * discRadius;
-          vec2 uvY = discCenter + vec2(nRot.x, nRot.z) * discRadius;
-
-          vec3 colZ = texture2D(uMoonTex, uvZ).rgb;
-          vec3 colX = texture2D(uMoonTex, uvX).rgb;
-          vec3 colY = texture2D(uMoonTex, uvY).rgb;
-
-          vec3 texCol = colZ * w.z + colX * w.x + colY * w.y;
-
-          float micro = fbm(nRot.xy * 12.0 + nRot.z * 6.0);
-          float lum = dot(texCol, vec3(0.299, 0.587, 0.114));
-          lum = mix(0.45 + 0.45 * micro, lum, uHasMoonTex);
-          lum = smoothstep(0.12, 0.96, lum);
-
-          return vec3(lum);
-        }
-
-        vec3 renderBackground(vec2 uv, vec2 p, float r, float rs) {
-          float defl = (rs * rs * 1.18) / max(r - rs * 0.52, 0.018);
-          vec2 dir = p / max(r, 1e-4);
-          vec2 lensedUv = uv - dir * defl * 0.085;
-
-          // Midnight Blue gradient base (--bg-canvas: #0A1328, --color-midnight: #101D3A)
-          vec3 deepMidnight = vec3(0.039, 0.074, 0.156); // #0A1328
-          vec3 midnightBase = vec3(0.063, 0.114, 0.227); // #101D3A
-          vec3 twilightBlue = vec3(0.165, 0.271, 0.459); // #2A4575
-          vec3 cloudIce     = vec3(0.788, 0.867, 0.976); // #C9DDF9
-
-          float neb1 = fbm(lensedUv * 2.6 + vec2(uTime * 0.012, -uScroll * 0.35));
-          float neb2 = fbm(lensedUv * 5.2 - vec2(uTime * 0.018, uScroll * 0.2));
-
-          vec3 bg = mix(deepMidnight, midnightBase, smoothstep(0.0, 0.85, uv.y));
-          bg += twilightBlue * pow(neb1, 2.2) * 0.42;
-          bg += cloudIce * pow(neb1 * neb2, 3.2) * 0.22;
-
-          // Gravitationally lensed background stars
-          vec2 starGrid = lensedUv * vec2(uRes.x / uRes.y * 42.0, 42.0);
-          vec2 id = floor(starGrid);
-          vec2 gv = fract(starGrid) - 0.5;
-          float rnd = hash21(id);
-          if (rnd > 0.78) {
-            vec2 offset = vec2(fract(rnd * 34.1) - 0.5, fract(rnd * 71.7) - 0.5) * 0.6;
-            float d = length(gv - offset);
-            float twinkle = 0.65 + 0.35 * sin(uTime * (1.5 + rnd * 3.0) + rnd * 40.0);
-            float star = smoothstep(0.09, 0.0, d) * twinkle;
-            float einstein = 1.0 + 2.4 * exp(-sq((r - rs * 1.45) / (rs * 0.24)));
-            bg += mix(cloudIce, vec3(0.96, 0.98, 1.0), rnd) * star * einstein * 0.85;
-          }
-
-          return bg;
-        }
-
-        void main() {
-          vec2 frag = vUv * uRes;
-          vec2 p = (frag - uCenter) / uSize;
-          float r = length(p);
-          float rs = 0.148;
-
-          mat2 R = rot(uTilt);
-          vec2 pr = R * p;
-          float k = max(uIncl, 0.045);
-          float spin = uTime * 0.42;
-
-          vec3 bg = renderBackground(vUv, p, r, rs);
-          vec3 celestial = bg;
-
-          // Restored Celestial Horizon Palette: Midnight Blue, Twilight, Cloud Blue, and Mist White
-          vec3 cTwilight = vec3(0.165, 0.271, 0.459); // #2A4575 Twilight Blue
-          vec3 cCloud    = vec3(0.788, 0.867, 0.976); // #C9DDF9 Cloud Blue
-          vec3 cMist     = vec3(0.957, 0.969, 0.988); // #F4F7FC Pure Lunar Mist
-          vec3 cLuminous = vec3(0.216, 0.569, 1.000); // #3791FF Electric Blue
-
-          float outerGlow = exp(-r * 2.1) * 0.48 + exp(-r * 5.0) * 0.35;
-          celestial += mix(cTwilight, cCloud, 0.45) * outerGlow;
-
-          float gapMask = 1.0;
-          float cursorFlare = 0.0;
-          if (uGap.x > -50.0) {
-            float gd = length(p - uGap);
-            gapMask = smoothstep(0.03, 0.24, gd);
-            cursorFlare = exp(-sq(gd / 0.14)) * 0.45;
-          }
-
-          // Gravitational Lensed Far-Side Halo
-          float hin = rs * 1.005;
-          float hout = rs * 1.98;
-          if (r > hin && r < hout * 1.25) {
-            float ht = clamp((r - hin) / (hout - hin), 0.0, 1.0);
-            float hrad = pow(1.0 - ht, 1.65) * smoothstep(hin, hin + rs * 0.04, r);
-            float hmask = pow(abs(pr.y) / (r + 1e-4), 0.72);
-            float hang = atan(pr.y, pr.x);
-            float hsw = hang + spin * (1.25 / (r + 0.09));
-            float hn = fbm(vec2(r * 26.0 - uTime * 0.35, sin(hsw) * 2.2 + cos(hsw) * 2.2));
-            float hfil = 0.55 + 0.45 * sin(r * 95.0 + hn * 5.5);
-            float hdop = clamp(1.0 - 0.62 * (pr.x / max(r, 1e-3)), 0.32, 2.05);
-
-            float hI = hrad * hmask * (0.45 + 0.65 * hn) * hfil * hdop * gapMask;
-            vec3 hCol = mix(cTwilight, cCloud, clamp(hI * 1.15, 0.0, 1.0));
-            hCol = mix(hCol, cMist, clamp((hI - 0.55) * 1.5, 0.0, 1.0));
-            celestial += hCol * hI * 1.35;
-          }
-
-          // Back Half of Relativistic Accretion Disk
-          vec2 d = vec2(pr.x, pr.y / k);
-          float rd = length(d);
-          float rin = rs * 1.16;
-          float rout = rs * 4.45;
-
-          float diskVal = 0.0;
-          vec3 diskColor = vec3(0.0);
-
-          if (rd > rin * 0.85 && rd < rout * 1.1) {
-            float t = clamp((rd - rin) / (rout - rin), 0.0, 1.0);
-            float radial = pow(1.0 - t, 1.45) * smoothstep(rin * 0.92, rin * 1.12, rd);
-            float ang = atan(d.y, d.x);
-            float sw = ang + spin * (0.95 / (rd + 0.14));
-
-            float n = fbm(vec2(rd * 19.0 - uTime * 0.62, sin(sw) * 2.5 + cos(sw) * 2.5));
-            float fil = smoothstep(0.22, 0.86, sin(rd * 92.0 + n * 6.2) * 0.5 + 0.5);
-            float arms = 0.62 + 0.38 * sin(ang * 3.0 - rd * 16.0 + uTime * 1.15 + n * 3.0);
-
-            float doppler = clamp(1.0 - 0.72 * (d.x / max(rd, 1e-3)), 0.28, 2.15);
-            float plane = exp(-abs(pr.y) / (k * rs * 3.2));
-
-            diskVal = radial * (0.42 + 0.58 * n) * (0.52 + 0.48 * fil) * arms * doppler * plane * gapMask;
-
-            diskColor = mix(cTwilight, cCloud, clamp(diskVal * 1.2, 0.0, 1.0));
-            diskColor = mix(diskColor, cMist, clamp((diskVal - 0.52) * 1.45, 0.0, 1.0));
-            diskColor = mix(diskColor, cLuminous, clamp((diskVal - 0.95) * 1.2, 0.0, 1.0));
-          }
-
-          float frontFactor = smoothstep(0.008, -0.012, pr.y);
-          float backFactor = 1.0 - frontFactor;
-          float moonOcclusion = smoothstep(rs * 0.985, rs * 1.02, r);
-          celestial += diskColor * diskVal * backFactor * moonOcclusion * 1.45;
-
-          // 3D Rotating Textured Moon Sphere (r <= rs)
-          if (r < rs * 1.015) {
-            float sphereEdge = 1.0 - smoothstep(rs * 0.975, rs * 1.012, r);
-            vec2 pn = p / rs;
-            float zSq = max(0.0, 1.0 - dot(pn, pn));
-            float z = sqrt(zSq);
-            vec3 N = normalize(vec3(pn.x, pn.y, z));
-
-            float spinY = uTime * 0.14 + uMoonRot.x + uPointer.x * 0.38;
-            float spinX = -0.12 + uMoonRot.y + uPointer.y * 0.25;
-            vec3 Nrot = rotate3D(N, spinY, spinX);
-
-            vec3 moonAlbedo = sampleLunarSurface(Nrot);
-
-            float bumpA = sampleLunarSurface(Nrot + vec3(0.015, 0.0, 0.0)).r - moonAlbedo.r;
-            float bumpB = sampleLunarSurface(Nrot + vec3(0.0, 0.015, 0.0)).r - moonAlbedo.r;
-            vec3 Nbump = normalize(N + vec3(-bumpA * 2.6, -bumpB * 2.6, 0.0));
-
-            vec3 lightDir1 = normalize(vec3(-0.62, -0.35, 0.70));
-            float diff1 = max(0.0, dot(Nbump, lightDir1));
-
-            float fresnel = pow(1.0 - z, 2.6);
-            float equatorBounce = exp(-sq(pr.y / (rs * 0.35))) * 0.55;
-
-            vec3 moonShadow = vec3(0.039, 0.074, 0.156); // Deep Midnight Lunar Umbra (#0A1328)
-            vec3 moonMid    = vec3(0.580, 0.715, 0.915); // Twilight-Cloud Silver
-            vec3 moonHigh   = vec3(0.957, 0.969, 0.988); // Pure Lunar Mist (#F4F7FC)
-
-            float shade = clamp(diff1 * 0.88 + 0.22, 0.0, 1.0);
-            vec3 surfaceCol = mix(moonShadow, moonMid, smoothstep(0.0, 0.55, moonAlbedo.r * shade));
-            surfaceCol = mix(surfaceCol, moonHigh, smoothstep(0.45, 0.95, moonAlbedo.r * shade));
-
-            float ringShadow = 1.0 - 0.38 * exp(-sq((pr.y + rs * 0.11) / (rs * 0.065))) * frontFactor;
-            surfaceCol *= ringShadow;
-
-            surfaceCol += cCloud * fresnel * 0.85;
-            surfaceCol += cMist * pow(fresnel, 5.0) * 0.95;
-            surfaceCol += cCloud * equatorBounce * 0.22 * moonAlbedo.r;
-
-            celestial = mix(celestial, surfaceCol, sphereEdge);
-          }
-
-          // Relativistic Photon Ring
-          float pr1 = exp(-sq((r - rs * 1.012) / (rs * 0.015)));
-          float pr2 = exp(-sq((r - rs * 1.045) / (rs * 0.032))) * 0.52;
-          float prDop = 0.78 + 0.52 * (-pr.x / max(r, 1e-3));
-          float photonRing = (pr1 + pr2) * prDop * gapMask;
-          celestial += mix(cCloud, cMist, 0.72) * photonRing * 1.38;
-
-          // Front Half of Relativistic Accretion Disk
-          celestial += diskColor * diskVal * frontFactor * 1.55;
-
-          // Cursor Flare
-          celestial += cCloud * cursorFlare * exp(-abs(r - rs * 1.8) * 3.5);
-
-          // Scroll Dive Flash
-          if (uDive > 0.01) {
-            float flash = smoothstep(0.55, 0.98, uDive) * (1.0 - smoothstep(0.98, 1.0, uDive));
-            celestial += mix(cTwilight, cCloud, 0.5) * flash * 0.35;
-          }
-
-          // Smooth interpolation between background starry sky and moon:
-          vec3 col = mix(bg, celestial, uMoonAlpha);
-
-          // Filmic Tone Mapping
-          col = col / (1.0 + col * 0.42);
-          col = pow(max(col, vec3(0.0)), vec3(0.95));
-
-          gl_FragColor = vec4(col, 1.0);
-        }
-      `;
-
-      function compileShader(type, source) {
-        const shader = gl.createShader(type);
-        gl.shaderSource(shader, source);
-        gl.compileShader(shader);
-        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-          gl.deleteShader(shader);
-          return null;
-        }
-        return shader;
-      }
-
-      const vs = compileShader(gl.VERTEX_SHADER, vsSource);
-      const fs = compileShader(gl.FRAGMENT_SHADER, fsSource);
-
-      if (vs && fs) {
-        program = gl.createProgram();
-        gl.attachShader(program, vs);
-        gl.attachShader(program, fs);
-        gl.linkProgram(program);
-
-        if (gl.getProgramParameter(program, gl.LINK_STATUS)) {
-          gl.useProgram(program);
-
-          const quadBuffer = gl.createBuffer();
-          gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
-          gl.bufferData(
-            gl.ARRAY_BUFFER,
-            new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
-            gl.STATIC_DRAW
-          );
-
-          const aPos = gl.getAttribLocation(program, 'aPos');
-          gl.enableVertexAttribArray(aPos);
-          gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-          uniforms = {
-            uRes: gl.getUniformLocation(program, 'uRes'),
-            uTime: gl.getUniformLocation(program, 'uTime'),
-            uCenter: gl.getUniformLocation(program, 'uCenter'),
-            uSize: gl.getUniformLocation(program, 'uSize'),
-            uTilt: gl.getUniformLocation(program, 'uTilt'),
-            uIncl: gl.getUniformLocation(program, 'uIncl'),
-            uGap: gl.getUniformLocation(program, 'uGap'),
-            uDive: gl.getUniformLocation(program, 'uDive'),
-            uScroll: gl.getUniformLocation(program, 'uScroll'),
-            uPointer: gl.getUniformLocation(program, 'uPointer'),
-            uMoonRot: gl.getUniformLocation(program, 'uMoonRot'),
-            uMoonTex: gl.getUniformLocation(program, 'uMoonTex'),
-            uHasMoonTex: gl.getUniformLocation(program, 'uHasMoonTex'),
-            uMoonAlpha: gl.getUniformLocation(program, 'uMoonAlpha')
-          };
-
-          moonTexture = gl.createTexture();
-          gl.bindTexture(gl.TEXTURE_2D, moonTexture);
-          gl.texImage2D(
-            gl.TEXTURE_2D,
-            0,
-            gl.RGBA,
-            1,
-            1,
-            0,
-            gl.RGBA,
-            gl.UNSIGNED_BYTE,
-            new Uint8Array([201, 221, 249, 255])
-          );
-
-          function uploadMoonImage(img) {
-            try {
-              gl.bindTexture(gl.TEXTURE_2D, moonTexture);
-              gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-              hasMoonTex = 1.0;
-            } catch {
-              hasMoonTex = 0.0;
-            }
-          }
-
-          if (moonImgEl) {
-            if (moonImgEl.complete && moonImgEl.naturalWidth > 0) {
-              uploadMoonImage(moonImgEl);
-            } else {
-              moonImgEl.addEventListener('load', () => uploadMoonImage(moonImgEl));
-            }
-          }
-        } else {
-          program = null;
-        }
-      }
-    }
-
-    // ========================================================================
-    // ORBITAL DUST & STAR TRAILS (Refined Subtle Particles)
-    // ========================================================================
-    const orbitalDust = Array.from({ length: 65 }, () => ({
-      orbitMul: 1.18 + Math.random() * 3.1,
-      angle: Math.random() * Math.PI * 2,
-      speed: 0.32 + Math.random() * 0.42,
-      radius: 0.8 + Math.random() * 1.5,
-      alpha: 0.22 + Math.random() * 0.50
-    }));
-
-    const starTrails = Array.from({ length: 40 }, () => ({
-      radiusNorm: 0.08 + Math.pow(Math.random(), 0.85) * 0.68,
-      angle: Math.random() * Math.PI * 2,
-      arcLen: 0.14 + Math.random() * 0.38,
-      speed: (0.04 + Math.random() * 0.08) * (Math.random() < 0.15 ? -1 : 1),
-      width: 0.6 + Math.random() * 1.1,
-      alpha: 0.12 + Math.random() * 0.25
-    }));
-
-    // ========================================================================
-    // MAIN RENDER LOOP (Synchronized 3D Moon Shader & Orbital Depth)
-    // ========================================================================
-    const startTime = performance.now();
-    let lastTime = startTime;
-    let isPageVisible = true;
-
-    document.addEventListener('visibilitychange', () => {
-      isPageVisible = !document.hidden;
-      if (isPageVisible) {
-        lastTime = performance.now();
-        requestAnimationFrame(renderFrame);
-      }
-    });
-
-    function renderFrame(now) {
-      if (!isPageVisible) return;
-
-      const dt = Math.min(0.05, (now - lastTime) * 0.001);
-      lastTime = now;
-      const elapsed = (now - startTime) * 0.001;
-
-      pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 5.0);
-      pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 5.0);
-
-      if (pointer.active) {
-        if (pointer.smoothScreenX < -1000) {
-          pointer.smoothScreenX = pointer.screenX;
-          pointer.smoothScreenY = pointer.screenY;
-        } else {
-          pointer.smoothScreenX += (pointer.screenX - pointer.smoothScreenX) * Math.min(1, dt * 12.0);
-          pointer.smoothScreenY += (pointer.screenY - pointer.smoothScreenY) * Math.min(1, dt * 12.0);
-        }
-      } else {
-        pointer.smoothScreenX = -9999;
-        pointer.smoothScreenY = -9999;
-      }
-
-      if (!moonDrag.isDragging) {
-        moonDrag.rotY += moonDrag.velY;
-        moonDrag.rotX = Math.max(-0.85, Math.min(0.85, moonDrag.rotX + moonDrag.velX));
-        moonDrag.velY *= 0.94;
-        moonDrag.velX *= 0.94;
-      }
-
-      // Part 2: Scroll Transition Choreography (3D Moon in Hero -> Fade out as user scrolls toward #works)
-      const scrollY = window.scrollY || window.pageYOffset;
-      const moonThreshold = window.innerHeight * 0.75;
-      const rawFade = Math.max(0, Math.min(1, 1 - scrollY / moonThreshold));
-      const moonAlpha = rawFade * rawFade * (3.0 - 2.0 * rawFade);
-
-      const diveEase = heroDiveProgress * heroDiveProgress * (3.0 - 2.0 * heroDiveProgress);
-
-      const isMobile = width < 960;
-      const baseAnchorX = isMobile ? 0.50 : 0.74;
-      const baseAnchorY = isMobile ? 0.28 : 0.46;
-
-      // Drift upward and scale down slightly as moon fades out
-      const moonDriftY = (1.0 - moonAlpha) * (isMobile ? 0.16 : 0.22);
-      const moonScaleFactor = 1.0 - (1.0 - moonAlpha) * 0.16;
-
-      const anchorX = baseAnchorX + pointer.x * 0.016 - diveEase * (isMobile ? 0.0 : 0.12);
-      const anchorY = baseAnchorY + pointer.y * 0.014 - diveEase * 0.05 - moonDriftY;
-
-      const centerPxX = anchorX * width;
-      const centerPxY = anchorY * height;
-
-      const baseScale = Math.min(width, height) * (isMobile ? 0.88 : 1.05);
-      const diveScaleMul = 1.0 + Math.sin(diveEase * Math.PI) * 0.38 - diveEase * 0.16;
-      const sizePx = baseScale * diveScaleMul * moonScaleFactor;
-
-      const tilt = -0.11 + pointer.x * 0.045 + moonDrag.rotX * 0.15;
-      const incl = 0.088 + pointer.y * 0.022 + Math.abs(moonDrag.rotX) * 0.04;
-
-      // 1. Render WebGL 3D Lunar Shader
-      if (gl && program) {
-        gl.useProgram(program);
-
-        const wDev = glCanvas.width;
-        const hDev = glCanvas.height;
-        const cXDev = centerPxX * dpr;
-        const cYDev = (height - centerPxY) * dpr;
-        const sizeDev = sizePx * dpr;
-
-        let gapX = -99.0;
-        let gapY = -99.0;
-        if (pointer.active && pointer.smoothScreenX > -1000) {
-          gapX = (pointer.smoothScreenX * dpr - cXDev) / sizeDev;
-          gapY = ((height - pointer.smoothScreenY) * dpr - cYDev) / sizeDev;
-        }
-
-        gl.uniform2f(uniforms.uRes, wDev, hDev);
-        gl.uniform1f(uniforms.uTime, elapsed);
-        gl.uniform2f(uniforms.uCenter, cXDev, cYDev);
-        gl.uniform1f(uniforms.uSize, sizeDev);
-        gl.uniform1f(uniforms.uTilt, tilt);
-        gl.uniform1f(uniforms.uIncl, incl);
-        gl.uniform2f(uniforms.uGap, gapX, gapY);
-        gl.uniform1f(uniforms.uDive, diveEase);
-        gl.uniform1f(uniforms.uScroll, globalScrollProgress);
-        gl.uniform2f(uniforms.uPointer, pointer.x, pointer.y);
-        gl.uniform2f(uniforms.uMoonRot, moonDrag.rotY, moonDrag.rotX);
-        gl.uniform1f(uniforms.uHasMoonTex, hasMoonTex);
-        gl.uniform1f(uniforms.uMoonAlpha, moonAlpha);
-
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D, moonTexture);
-        gl.uniform1i(uniforms.uMoonTex, 0);
-
-        gl.drawArrays(gl.TRIANGLES, 0, 6);
-      }
-
-      // 2. Render Synchronized Orbital Dust & Star Trails
-      if (ctx2d) {
-        ctx2d.save();
-        ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx2d.clearRect(0, 0, width, height);
-
-        const rsPx = sizePx * 0.148;
-        const cosT = Math.cos(-tilt);
-        const sinT = Math.sin(-tilt);
-
-        // Star Trails when scrolling down (subtle background element)
-        const trailVis = Math.min(0.55, globalScrollProgress * 1.05);
-        if (trailVis > 0.02) {
-          const maxDim = Math.hypot(width, height);
-          ctx2d.lineCap = 'round';
-          for (let i = 0; i < starTrails.length; i++) {
-            const tr = starTrails[i];
-            const ang = tr.angle + elapsed * tr.speed;
-            const r = tr.radiusNorm * maxDim;
-            ctx2d.strokeStyle = `rgba(201, 221, 249, ${(tr.alpha * trailVis).toFixed(3)})`;
-            ctx2d.lineWidth = tr.width;
-            ctx2d.beginPath();
-            ctx2d.arc(centerPxX, centerPxY, r, ang, ang + tr.arcLen);
-            ctx2d.stroke();
-          }
-        }
-
-        // Keplerian Accretion Dust (fades out synchronously with 3D moon)
-        if (moonAlpha > 0.01) {
-          for (let i = 0; i < orbitalDust.length; i++) {
-            const p = orbitalDust[i];
-            const a = p.angle + elapsed * (p.speed / Math.pow(p.orbitMul, 0.8));
-            const rx = rsPx * p.orbitMul;
-            const ry = rx * incl;
-
-            const lx = Math.cos(a) * rx;
-            const ly = Math.sin(a) * ry;
-
-            const distFromCenter = Math.hypot(lx, ly);
-            if (Math.sin(a) < 0 && distFromCenter < rsPx * 0.98) {
-              continue;
-            }
-
-            const sx = centerPxX + lx * cosT - ly * sinT;
-            const sy = centerPxY + lx * sinT + ly * cosT;
-
-            const doppler = 0.65 + 0.45 * (-Math.cos(a));
-            const alpha = Math.max(0.0, Math.min(0.95, p.alpha * doppler * moonAlpha));
-
-            if (alpha > 0.01) {
-              ctx2d.fillStyle = `rgba(244, 247, 252, ${alpha.toFixed(3)})`;
-              ctx2d.beginPath();
-              ctx2d.arc(sx, sy, p.radius, 0, Math.PI * 2);
-              ctx2d.fill();
-            }
-          }
-        }
-
-        ctx2d.restore();
-      }
-
-      requestAnimationFrame(renderFrame);
-    }
-
-    requestAnimationFrame(renderFrame);
   }
 
-  // ==========================================================================
-  // 9. 3D TRUE ARTICULATED EXPLORATION ROVER ROBOT (THREE.JS PROCEDURAL STAGE)
-  // ==========================================================================
-  function initRoverRobotStage() {
-    const stageBox = document.getElementById('rover-stage-container');
-    const canvas = document.getElementById('rover-webgl-canvas');
-    if (!stageBox || !canvas) return;
-
-    function buildRoverScene(THREE) {
-      const scene = new THREE.Scene();
-
-      // Camera: Telephoto Product-Shot Lens (FOV = 24)
-      const camera = new THREE.PerspectiveCamera(24, stageBox.clientWidth / stageBox.clientHeight, 1, 1000);
-      camera.position.set(65, 38, 110);
-      camera.lookAt(0, 3, 0);
-
-      const renderer = new THREE.WebGLRenderer({
-        canvas,
-        alpha: true,
-        antialias: true,
-        powerPreference: 'high-performance'
-      });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(stageBox.clientWidth, stageBox.clientHeight);
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
-
-      // 4-Point Studio Lighting (Detent Style)
-      // 1. Cool White Key Light
-      const keyLight = new THREE.DirectionalLight(0xf4f7ff, 1.8);
-      keyLight.position.set(50, 70, 60);
-      scene.add(keyLight);
-
-      // 2. Electric Blue Left Rim Light
-      const leftRimLight = new THREE.DirectionalLight(0x3791ff, 2.4);
-      leftRimLight.position.set(-70, 30, -50);
-      scene.add(leftRimLight);
-
-      // 3. Sky Blue Right Rim Light
-      const rightRimLight = new THREE.DirectionalLight(0x5aa6ff, 1.8);
-      rightRimLight.position.set(70, 20, -40);
-      scene.add(rightRimLight);
-
-      // 4. Hemisphere Fill Light
-      const fillLight = new THREE.HemisphereLight(0x182c55, 0x081022, 1.25);
-      scene.add(fillLight);
-
-      // Materials
-      const matChassis = new THREE.MeshStandardMaterial({
-        color: 0x101726,
-        roughness: 0.35,
-        metalness: 0.65
-      });
-      const matChassisLight = new THREE.MeshStandardMaterial({
-        color: 0x182338,
-        roughness: 0.3,
-        metalness: 0.7
-      });
-      const matGunmetal = new THREE.MeshStandardMaterial({
-        color: 0x2a3242,
-        roughness: 0.5,
-        metalness: 0.75
-      });
-      const matAnodizedBlue = new THREE.MeshStandardMaterial({
-        color: 0x2a74ee,
-        roughness: 0.22,
-        metalness: 0.88
-      });
-      const matRubber = new THREE.MeshStandardMaterial({
-        color: 0x111620,
-        roughness: 0.9,
-        metalness: 0.08
-      });
-      const matNeonBlue = new THREE.MeshBasicMaterial({ color: 0x3791ff });
-      const matNeonCyan = new THREE.MeshBasicMaterial({ color: 0x9ec5ff });
-      const matSpotWhite = new THREE.MeshBasicMaterial({ color: 0xf4f7fc });
-
-      // Root Group (for base viewing angle & interactive orbit)
-      const roverRoot = new THREE.Group();
-      scene.add(roverRoot);
-
-      // Chassis Suspension Group (for idle hover / breathing)
-      const chassisGroup = new THREE.Group();
-      roverRoot.add(chassisGroup);
-
-      // --------------------------------------------------------------------
-      // 1. ELONGATED ARMORED ROVER CHASSIS (Width: 44, Height: 12, Length: 72)
-      // --------------------------------------------------------------------
-      // Main Hull Box
-      const hullGeom = new THREE.BoxGeometry(44, 12, 72);
-      const hullMesh = new THREE.Mesh(hullGeom, matChassis);
-      hullMesh.position.set(0, 8, 0);
-      chassisGroup.add(hullMesh);
-
-      // Angled Front Nose / Glacis Plate
-      const glacisGeom = new THREE.BoxGeometry(40, 10, 16);
-      const glacisMesh = new THREE.Mesh(glacisGeom, matChassisLight);
-      glacisMesh.position.set(0, 7.5, 33);
-      glacisMesh.rotation.x = -0.32;
-      chassisGroup.add(glacisMesh);
-
-      // Angled Side Chamfer Fenders (Left & Right)
-      const fenderGeom = new THREE.BoxGeometry(2.5, 8, 68);
-      const leftFender = new THREE.Mesh(fenderGeom, matChassisLight);
-      leftFender.position.set(-22.5, 9, 0);
-      chassisGroup.add(leftFender);
-
-      const rightFender = new THREE.Mesh(fenderGeom, matChassisLight);
-      rightFender.position.set(22.5, 9, 0);
-      chassisGroup.add(rightFender);
-
-      // Glowing Electric Blue (#3791FF) Perimeter LED Light Strips
-      const stripGeom = new THREE.BoxGeometry(1.2, 1.2, 68);
-      const leftStrip = new THREE.Mesh(stripGeom, matNeonBlue);
-      leftStrip.position.set(-23.4, 6.5, 0);
-      chassisGroup.add(leftStrip);
-
-      const rightStrip = new THREE.Mesh(stripGeom, matNeonBlue);
-      rightStrip.position.set(23.4, 6.5, 0);
-      chassisGroup.add(rightStrip);
-
-      // Front Tubular Gunmetal Bull-Bar Bumper (#2a3242)
-      const bumperBarGeom = new THREE.CylinderGeometry(1.4, 1.4, 46, 16);
-      const bumperBar = new THREE.Mesh(bumperBarGeom, matGunmetal);
-      bumperBar.rotation.z = Math.PI / 2;
-      bumperBar.position.set(0, 5, 42);
-      chassisGroup.add(bumperBar);
-
-      // Bumper Struts
-      [-16, 16].forEach((xPos) => {
-        const strutGeom = new THREE.CylinderGeometry(1.2, 1.2, 8, 12);
-        const strut = new THREE.Mesh(strutGeom, matGunmetal);
-        strut.rotation.x = Math.PI / 2;
-        strut.position.set(xPos, 5, 38);
-        chassisGroup.add(strut);
-      });
-
-      // 2 Forward Glowing LED Headlights / Spotlights
-      [-10, 10].forEach((xPos) => {
-        const lampHousGeom = new THREE.CylinderGeometry(2.6, 2.8, 3.5, 16);
-        const lampHous = new THREE.Mesh(lampHousGeom, matGunmetal);
-        lampHous.rotation.x = Math.PI / 2;
-        lampHous.position.set(xPos, 7.5, 41);
-        chassisGroup.add(lampHous);
-
-        const lensGeom = new THREE.CylinderGeometry(2.2, 2.2, 0.6, 16);
-        const lens = new THREE.Mesh(lensGeom, matSpotWhite);
-        lens.rotation.x = Math.PI / 2;
-        lens.position.set(xPos, 7.5, 42.8);
-        chassisGroup.add(lens);
-      });
-
-      // Dorsal AIoT Sensor & Solar Payload Deck on the rover's back
-      const deckGeom = new THREE.BoxGeometry(36, 1.6, 44);
-      const deckPlate = new THREE.Mesh(deckGeom, matGunmetal);
-      deckPlate.position.set(0, 14.6, -8);
-      chassisGroup.add(deckPlate);
-
-      // 6 Raised Modular Sensor Pods (2 rows of 3)
-      for (let row = 0; row < 3; row++) {
-        for (let col = -1; col <= 1; col += 2) {
-          const podGeom = new THREE.BoxGeometry(8, 3.5, 8);
-          const pod = new THREE.Mesh(podGeom, matChassis);
-          pod.position.set(col * 11, 16.5, -20 + row * 12);
-          chassisGroup.add(pod);
-
-          // Glowing blue/cyan status LED on top of each pod
-          const ledGeom = new THREE.BoxGeometry(5, 0.4, 2);
-          const led = new THREE.Mesh(ledGeom, (row + col) % 2 === 0 ? matNeonBlue : matNeonCyan);
-          led.position.set(col * 11, 18.3, -20 + row * 12);
-          chassisGroup.add(led);
-        }
-      }
-
-      // Rear High-Gain Telemetry Antenna Mast
-      const antennaBaseGeom = new THREE.CylinderGeometry(2, 2.5, 3, 12);
-      const antennaBase = new THREE.Mesh(antennaBaseGeom, matGunmetal);
-      antennaBase.position.set(-12, 15.5, -28);
-      chassisGroup.add(antennaBase);
-
-      const antennaRodGeom = new THREE.CylinderGeometry(0.7, 0.35, 26, 12);
-      const antennaRod = new THREE.Mesh(antennaRodGeom, matGunmetal);
-      antennaRod.position.set(-12, 28, -30);
-      antennaRod.rotation.x = -0.15;
-      chassisGroup.add(antennaRod);
-
-      const beaconGeom = new THREE.SphereGeometry(1.5, 16, 16);
-      const beaconMat = new THREE.MeshBasicMaterial({ color: 0x3791ff, transparent: true, opacity: 0.95 });
-      const beaconTip = new THREE.Mesh(beaconGeom, beaconMat);
-      beaconTip.position.set(-12, 40.8, -32);
-      chassisGroup.add(beaconTip);
-
-      // --------------------------------------------------------------------
-      // 2. ARTICULATED ROCKER-BOGIE SUSPENSION LINKAGE (Left & Right)
-      // --------------------------------------------------------------------
-      [-1, 1].forEach((side) => {
-        const xSide = side * 23;
-
-        // Rocker Main Pivot on Hull Side
-        const pivotGeom = new THREE.CylinderGeometry(3, 3, 3.5, 16);
-        const pivot = new THREE.Mesh(pivotGeom, matAnodizedBlue);
-        pivot.rotation.z = Math.PI / 2;
-        pivot.position.set(xSide, 6, 0);
-        chassisGroup.add(pivot);
-
-        // Forward Rocker Arm to Front Wheel
-        const armFwdGeom = new THREE.CylinderGeometry(1.6, 1.6, 32, 12);
-        const armFwd = new THREE.Mesh(armFwdGeom, matGunmetal);
-        armFwd.position.set(side * 27, 0, 14);
-        armFwd.rotation.x = 0.72;
-        armFwd.rotation.z = side * -0.22;
-        chassisGroup.add(armFwd);
-
-        // Rear Rocker Arm to Bogie Pivot
-        const armRearGeom = new THREE.CylinderGeometry(1.6, 1.6, 22, 12);
-        const armRear = new THREE.Mesh(armRearGeom, matGunmetal);
-        armRear.position.set(side * 27, 2, -10);
-        armRear.rotation.x = -0.65;
-        armRear.rotation.z = side * -0.22;
-        chassisGroup.add(armRear);
-
-        // Bogie Linkage connecting middle & rear wheels
-        const bogieGeom = new THREE.BoxGeometry(2.4, 2.8, 30);
-        const bogie = new THREE.Mesh(bogieGeom, matGunmetal);
-        bogie.position.set(side * 28.5, -4, -13);
-        chassisGroup.add(bogie);
-
-        // Bogie Blue Pivot Cap
-        const bogieCapGeom = new THREE.CylinderGeometry(2.4, 2.4, 2.5, 14);
-        const bogieCap = new THREE.Mesh(bogieCapGeom, matAnodizedBlue);
-        bogieCap.rotation.z = Math.PI / 2;
-        bogieCap.position.set(side * 29.5, -4, -13);
-        chassisGroup.add(bogieCap);
-      });
-
-      // --------------------------------------------------------------------
-      // 3. 6 RUGGED OFF-ROAD TREADED WHEELS (3 Left, 3 Right)
-      // --------------------------------------------------------------------
-      const wheelPositions = [
-        { x: -32, z: -26 },
-        { x: -32, z: 0 },
-        { x: -32, z: 26 },
-        { x: 32, z: -26 },
-        { x: 32, z: 0 },
-        { x: 32, z: 26 }
-      ];
-
-      const wheels = [];
-      wheelPositions.forEach((pos) => {
-        const wheelGroup = new THREE.Group();
-        wheelGroup.position.set(pos.x, -6, pos.z);
-        roverRoot.add(wheelGroup);
-
-        // Rubber Tire
-        const tireGeom = new THREE.CylinderGeometry(8.5, 8.5, 7.2, 24);
-        const tire = new THREE.Mesh(tireGeom, matRubber);
-        tire.rotation.z = Math.PI / 2;
-        wheelGroup.add(tire);
-
-        // 12 Off-Road Raised Tread Lugs
-        for (let i = 0; i < 12; i++) {
-          const ang = (i / 12) * Math.PI * 2;
-          const lugGeom = new THREE.BoxGeometry(7.2, 1.2, 2.4);
-          const lug = new THREE.Mesh(lugGeom, matRubber);
-          lug.position.set(0, Math.cos(ang) * 8.6, Math.sin(ang) * 8.6);
-          lug.rotation.x = -ang;
-          wheelGroup.add(lug);
-        }
-
-        // Anodized Electric Blue Metallic Rim
-        const rimGeom = new THREE.CylinderGeometry(6.2, 6.2, 7.4, 18);
-        const rim = new THREE.Mesh(rimGeom, matAnodizedBlue);
-        rim.rotation.z = Math.PI / 2;
-        wheelGroup.add(rim);
-
-        // Center Gunmetal Axle Hub
-        const hubGeom = new THREE.CylinderGeometry(2.6, 2.6, 8.0, 14);
-        const hub = new THREE.Mesh(hubGeom, matGunmetal);
-        hub.rotation.z = Math.PI / 2;
-        wheelGroup.add(hub);
-
-        wheels.push(wheelGroup);
-      });
-
-      // --------------------------------------------------------------------
-      // 4. FRONT SPINNING LIDAR SCANNER DRUM
-      // --------------------------------------------------------------------
-      const lidarBaseGeom = new THREE.CylinderGeometry(4.2, 4.6, 3, 16);
-      const lidarBase = new THREE.Mesh(lidarBaseGeom, matGunmetal);
-      lidarBase.position.set(0, 15, 26);
-      chassisGroup.add(lidarBase);
-
-      const lidarDrumGroup = new THREE.Group();
-      lidarDrumGroup.position.set(0, 18, 26);
-      chassisGroup.add(lidarDrumGroup);
-
-      const drumBodyGeom = new THREE.CylinderGeometry(3.6, 3.6, 4.2, 20);
-      const drumBody = new THREE.Mesh(drumBodyGeom, matChassisLight);
-      lidarDrumGroup.add(drumBody);
-
-      // Glowing Optical Laser Band
-      const laserBandGeom = new THREE.CylinderGeometry(3.7, 3.7, 1.2, 20);
-      const laserBand = new THREE.Mesh(laserBandGeom, matNeonCyan);
-      laserBand.position.set(0, 0, 0);
-      lidarDrumGroup.add(laserBand);
-
-      // --------------------------------------------------------------------
-      // 5. ARTICULATED NECK MAST + PAN-TILT CAMERA / SNIFFER HEAD (turretHead)
-      // --------------------------------------------------------------------
-      const mastGeom = new THREE.CylinderGeometry(2.2, 2.6, 8, 16);
-      const neckMast = new THREE.Mesh(mastGeom, matGunmetal);
-      neckMast.position.set(0, 17.5, 12);
-      chassisGroup.add(neckMast);
-
-      // Gimbal Pivot Joint
-      const gimbalGeom = new THREE.SphereGeometry(2.4, 16, 16);
-      const gimbal = new THREE.Mesh(gimbalGeom, matAnodizedBlue);
-      gimbal.position.set(0, 22, 12);
-      chassisGroup.add(gimbal);
-
-      // Pan-Tilt Turret Head Group (rotates on Y for pan, on X for tilt)
-      const turretHead = new THREE.Group();
-      turretHead.position.set(0, 23.5, 12);
-      chassisGroup.add(turretHead);
-
-      // Head Sensor Housing
-      const headHousingGeom = new THREE.BoxGeometry(16, 9, 12);
-      const headHousing = new THREE.Mesh(headHousingGeom, matChassisLight);
-      turretHead.add(headHousing);
-
-      // Front Chamfer Faceplate
-      const facePlateGeom = new THREE.BoxGeometry(15, 8, 1.5);
-      const facePlate = new THREE.Mesh(facePlateGeom, matGunmetal);
-      facePlate.position.set(0, 0, 6.2);
-      turretHead.add(facePlate);
-
-      // Dual Forward Optical Barrels & Glowing Blue Eyes
-      [-4.5, 4.5].forEach((xEye) => {
-        const barrelGeom = new THREE.CylinderGeometry(2.4, 2.5, 4.5, 16);
-        const barrel = new THREE.Mesh(barrelGeom, matAnodizedBlue);
-        barrel.rotation.x = Math.PI / 2;
-        barrel.position.set(xEye, 0, 7.8);
-        turretHead.add(barrel);
-
-        // Glowing Electric Blue Eye Lens (#3791FF)
-        const eyeLensGeom = new THREE.CylinderGeometry(1.9, 1.9, 0.6, 16);
-        const eyeLens = new THREE.Mesh(eyeLensGeom, matNeonBlue);
-        eyeLens.rotation.x = Math.PI / 2;
-        eyeLens.position.set(xEye, 0, 10.1);
-        turretHead.add(eyeLens);
-
-        // Bright Cyan Pupil
-        const pupilGeom = new THREE.CylinderGeometry(0.9, 0.9, 0.7, 12);
-        const pupil = new THREE.Mesh(pupilGeom, matNeonCyan);
-        pupil.rotation.x = Math.PI / 2;
-        pupil.position.set(xEye, 0, 10.2);
-        turretHead.add(pupil);
-      });
-
-      // Top Laser Rangefinder / Sniffer Aperture
-      const snifferGeom = new THREE.CylinderGeometry(1.5, 1.5, 3.2, 12);
-      const sniffer = new THREE.Mesh(snifferGeom, matGunmetal);
-      sniffer.position.set(0, 5.6, 1);
-      turretHead.add(sniffer);
-
-      const snifferLensGeom = new THREE.SphereGeometry(1.2, 12, 12);
-      const snifferLens = new THREE.Mesh(snifferLensGeom, matNeonCyan);
-      snifferLens.position.set(0, 7.0, 1);
-      turretHead.add(snifferLens);
-
-      // --------------------------------------------------------------------
-      // 6. INTERACTIVE 360° ORBIT, CURSOR TRACKING, SCROLL AND IDLE LOOPS
-      // --------------------------------------------------------------------
-      let isDragging = false;
-      let lastDragX = 0;
-      let lastDragY = 0;
-      let userYaw = 0.45;
-      let userPitch = 0.12;
-      let velYaw = 0;
-      let velPitch = 0;
-
-      stageBox.addEventListener('pointerdown', (e) => {
-        isDragging = true;
-        lastDragX = e.clientX;
-        lastDragY = e.clientY;
-      });
-
-      window.addEventListener('pointermove', (e) => {
-        if (isDragging) {
-          const dx = e.clientX - lastDragX;
-          const dy = e.clientY - lastDragY;
-          lastDragX = e.clientX;
-          lastDragY = e.clientY;
-
-          velYaw = dx * 0.012;
-          velPitch = dy * 0.008;
-          userYaw += velYaw;
-          userPitch = Math.max(-0.45, Math.min(0.55, userPitch + velPitch));
-        }
-
-        // Real-Time Cursor Tracking: Sensor Head looks at mouse cursor
-        const rect = canvas.getBoundingClientRect();
-        const centerX = rect.left + rect.width * 0.5;
-        const centerY = rect.top + rect.height * 0.5;
-        const normX = (e.clientX - centerX) / (window.innerWidth * 0.5);
-        const normY = (e.clientY - centerY) / (window.innerHeight * 0.5);
-
-        targetHeadYaw = Math.max(-0.70, Math.min(0.70, normX * 0.75));
-        targetHeadPitch = Math.max(-0.38, Math.min(0.38, -normY * 0.52));
-      }, { passive: true });
-
-      window.addEventListener('pointerup', () => {
-        isDragging = false;
-      }, { passive: true });
-
-      window.addEventListener('pointercancel', () => {
-        isDragging = false;
-      }, { passive: true });
-
-      let targetHeadYaw = 0;
-      let targetHeadPitch = 0;
-      let currentHeadYaw = 0;
-      let currentHeadPitch = 0;
-
-      let lastScrollY = window.scrollY || window.pageYOffset;
-      const clock = new THREE.Clock();
-      const workSection = document.getElementById('work');
-
-      function onResize() {
-        const w = stageBox.clientWidth;
-        const h = stageBox.clientHeight;
-        if (w > 0 && h > 0) {
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-          renderer.setSize(w, h);
-        }
-      }
-      window.addEventListener('resize', onResize, { passive: true });
-
-      function animate() {
-        requestAnimationFrame(animate);
-
-        const delta = Math.min(0.05, clock.getDelta());
-        const time = clock.getElapsedTime();
-
-        // 1. Scroll-driven pose & wheel/LiDAR rotation
-        const currentScroll = window.scrollY || window.pageYOffset;
-        const scrollDelta = currentScroll - lastScrollY;
-        lastScrollY = currentScroll;
-
-        // Spin wheels proportional to scroll delta
-        wheels.forEach((w) => {
-          w.rotation.x += scrollDelta * 0.014;
+  /* ---------- 5 · Color Stack for experience ---------- */
+  function initStack() {
+    const cards = $$('.stack-card');
+    cards.forEach((card, i) => {
+      const next = cards[i + 1];
+      if (!next) return;
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: next,
+          start: 'top bottom',
+          end: () => `top ${headerH() + 28}px`,
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      })
+        .to(card, { scale: 0.92, y: 36, ease: 'none' }, 0)
+        .to($('.stack-card__dim', card), { opacity: 0.45, ease: 'none' }, 0);
+    });
+  }
+
+  /* ---------- 2 · Scribbles ---------- */
+  function initScribbles() {
+    $$('.scribble path').forEach((path) => {
+      const inHero = Boolean(path.closest('.hero'));
+      gsap.fromTo(path,
+        { strokeDasharray: 1, strokeDashoffset: 1 },
+        {
+          strokeDashoffset: 0,
+          duration: 1.1,
+          ease: 'power2.inOut',
+          delay: inHero && introPending() ? 1.7 : 0.25,
+          scrollTrigger: { trigger: path.closest('.scribble-wrap'), start: 'top 85%', toggleActions: 'play none none none' },
         });
+    });
+  }
 
-        // Spin LiDAR continuously + speed up on scroll
-        lidarDrumGroup.rotation.y += 0.045 + Math.abs(scrollDelta) * 0.02;
-
-        // Smooth scroll interpolation across #work section
-        let scrollYawOffset = 0;
-        if (workSection) {
-          const rect = workSection.getBoundingClientRect();
-          const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height)));
-          scrollYawOffset = -progress * 0.40;
-        }
-
-        // 2. Head Cursor Tracking (smooth lerp)
-        currentHeadYaw += (targetHeadYaw - currentHeadYaw) * Math.min(1, delta * 7.0);
-        currentHeadPitch += (targetHeadPitch - currentHeadPitch) * Math.min(1, delta * 7.0);
-        turretHead.rotation.y = currentHeadYaw;
-        turretHead.rotation.x = currentHeadPitch;
-
-        // 3. User Orbit Drag Inertia
-        if (!isDragging) {
-          userYaw += velYaw;
-          userPitch = Math.max(-0.45, Math.min(0.55, userPitch + velPitch));
-          velYaw *= 0.92;
-          velPitch *= 0.92;
-        }
-
-        // 4. Idle Zero-G Suspension Breathing / Hover
-        const hoverY = Math.sin(time * 1.8) * 1.1;
-        const hoverPitch = Math.sin(time * 1.4) * 0.015;
-        chassisGroup.position.y = hoverY;
-        chassisGroup.rotation.x = hoverPitch;
-
-        // Pulsing antenna beacon
-        beaconMat.opacity = 0.55 + 0.45 * Math.sin(time * 4.5);
-
-        // Apply overall base rotation
-        roverRoot.rotation.y = userYaw + scrollYawOffset;
-        roverRoot.rotation.x = userPitch;
-
-        renderer.render(scene, camera);
+  /* ---------- 1 · Bending images ---------- */
+  function makeBender(scroller, getY, getTargets) {
+    if (!motionOK()) return () => {};
+    const state = { v: 0 };
+    let lastY = getY();
+    let lastT = performance.now();
+    const apply = () => {
+      const v = state.v.toFixed(2);
+      getTargets().forEach((el) => el.style.setProperty('--bend', v));
+    };
+    const onScroll = () => {
+      const now = performance.now();
+      const y = getY();
+      const velocity = ((y - lastY) / Math.max(16, now - lastT)) * 1000; // px per second
+      lastY = y;
+      lastT = now;
+      const target = gsap.utils.clamp(-10, 10, -velocity / 260);
+      if (Math.abs(target) > Math.abs(state.v) || Math.sign(target) !== Math.sign(state.v)) {
+        gsap.to(state, {
+          v: target, duration: 0.25, ease: 'power2.out', overwrite: true, onUpdate: apply,
+          onComplete: () => gsap.to(state, { v: 0, duration: 0.9, ease: 'power3.out', onUpdate: apply }),
+        });
       }
+    };
+    scroller.addEventListener('scroll', onScroll, { passive: true });
+    return () => scroller.removeEventListener('scroll', onScroll);
+  }
 
-      animate();
-    }
+  function initDrift() {
+    $$('[data-drift]').forEach((strip) => {
+      const track = $('.bend-strip__track', strip);
+      gsap.fromTo(track, { x: 0 }, {
+        x: () => Math.min(0, -(track.scrollWidth - innerWidth)),
+        ease: 'none',
+        scrollTrigger: { trigger: strip, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
+      });
+    });
+    const items = $$('.bend-strip .bend-item');
+    makeBender(window, () => scrollY, () => items);
+  }
 
-    // Load Three.js if not yet attached to window
-    if (window.THREE) {
-      buildRoverScene(window.THREE);
+  /* ---------- 3 · Clip Reveal case studies ---------- */
+  const PROJECTS = Array.isArray(window.PROJECTS) ? window.PROJECTS : [];
+  const dlg = $('#case-study');
+  const body = dlg ? $('.cs__body', dlg) : null;
+  const FULL = 'inset(0px 0px 0px 0px round 0px)';
+  let current = null;
+  let busy = false;
+  let detachBender = () => {};
+
+  const findProject = (slug) => PROJECTS.find((p) => p.slug === slug);
+  const slugFromHash = () => (location.hash.startsWith('#work/') ? decodeURIComponent(location.hash.slice(6)) : null);
+  const cardFor = (slug) => $(`.work-card[data-open="${CSS.escape(slug)}"]`);
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  const slotText = (hint, tag = 'span') => el(tag, 'slot-text', `SLOT · ${hint}`);
+  function slotFigure(label, ratioClass) {
+    const fig = el('figure', `slot ${ratioClass}`);
+    fig.append(el('span', null, label));
+    return fig;
+  }
+  function imageFigure(src, alt, ratioClass) {
+    const fig = el('figure', `media-img ${ratioClass}`);
+    const img = el('img');
+    img.src = src;
+    img.alt = alt;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    fig.append(img);
+    return fig;
+  }
+
+  function buildCaseStudy(p) {
+    const frag = document.createDocumentFragment();
+
+    const hero = el('header', 'cs-hero');
+    hero.dataset.rise = '';
+    hero.append(el('p', 'eyebrow', p.category));
+    const h1 = el('h1', 'cs-title', p.title);
+    h1.id = 'cs-title';
+    hero.append(h1, el('p', 'cs-lead', p.lead));
+    const meta = el('dl', 'cs-meta');
+    p.meta.forEach((m) => {
+      const row = el('div');
+      const dd = el('dd');
+      dd.append(m.value ? document.createTextNode(m.value) : slotText(m.hint));
+      row.append(el('dt', null, m.label), dd);
+      meta.append(row);
+    });
+    hero.append(meta);
+    frag.append(hero);
+
+    const cover = p.cover
+      ? imageFigure(p.cover, p.title, 'slot--wide')
+      : slotFigure(`Cover · 16:9 · bahan/proyek/${p.slug}`, 'slot--wide');
+    cover.classList.add('cs-cover');
+    cover.dataset.rise = '';
+    frag.append(cover);
+
+    const sections = el('div', 'cs-sections');
+    p.sections.forEach((s) => {
+      const sec = el('section');
+      sec.dataset.rise = '';
+      const content = el('div');
+      content.append(s.body ? el('p', null, s.body) : slotText(s.hint, 'p'));
+      sec.append(el('h2', null, s.heading), content);
+      sections.append(sec);
+    });
+    const tools = el('section');
+    tools.dataset.rise = '';
+    const toolsContent = el('div');
+    if (Array.isArray(p.stack) && p.stack.length) {
+      const list = el('ul', 'cs-stack');
+      p.stack.forEach((t) => list.append(el('li', null, t)));
+      toolsContent.append(list);
     } else {
-      window.addEventListener('three-ready', () => {
-        if (window.THREE) buildRoverScene(window.THREE);
-      }, { once: true });
+      toolsContent.append(slotText('tools / hardware yang dipakai', 'p'));
+    }
+    tools.append(el('h2', null, 'Tools'), toolsContent);
+    sections.append(tools);
+    frag.append(sections);
 
-      // Fallback dynamic import
-      import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js')
-        .then((module) => {
-          window.THREE = module;
-          buildRoverScene(module);
-        })
-        .catch(() => {});
+    const gallery = el('div', 'cs-gallery');
+    gallery.dataset.rise = '';
+    p.gallery.forEach((g, i) => {
+      const fig = g
+        ? imageFigure(g, `${p.title}, photo ${i + 1}`, 'slot--photo')
+        : slotFigure(`Photo ${i + 1} · 3:4 · bahan/proyek/${p.slug}`, 'slot--photo');
+      fig.classList.add('bend-item');
+      gallery.append(fig);
+    });
+    frag.append(gallery);
+
+    if (PROJECTS.length > 1) {
+      const idx = PROJECTS.indexOf(p);
+      const prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+      const next = PROJECTS[(idx + 1) % PROJECTS.length];
+      const nav = el('nav', 'cs-nav');
+      nav.setAttribute('aria-label', 'More work');
+      [['Previous', prev], ['Next', next]].forEach(([label, q]) => {
+        const btn = el('button');
+        btn.type = 'button';
+        btn.dataset.goto = q.slug;
+        btn.append(el('small', null, label), el('span', null, q.title));
+        nav.append(btn);
+      });
+      frag.append(nav);
+    }
+    return frag;
+  }
+
+  const insetFrom = (r) =>
+    `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 14px)`;
+  const fallbackRect = () => ({
+    top: innerHeight * 0.62, bottom: innerHeight * 0.86, left: innerWidth * 0.22, right: innerWidth * 0.78,
+  });
+  function visibleRect(node, offsetY = 0) {
+    if (!node) return null;
+    const r = ($('.media', node) || node).getBoundingClientRect();
+    const rect = { top: r.top + offsetY, bottom: r.bottom + offsetY, left: r.left, right: r.right };
+    return rect.bottom > 0 && rect.top < innerHeight ? rect : null;
+  }
+
+  function attachDialogBender() {
+    detachBender();
+    detachBender = makeBender(dlg, () => dlg.scrollTop, () => $$('.cs-gallery .bend-item', body));
+  }
+
+  function resetAfterClose() {
+    detachBender();
+    detachBender = () => {};
+    if (HAS_GSAP) {
+      gsap.killTweensOf([dlg, body, main]);
+      gsap.set(dlg, { clearProps: 'clipPath' });
+      gsap.set(body, { clearProps: 'opacity,transform' });
+      gsap.set(main, { clearProps: 'opacity,transform' });
+    }
+    current = null;
+    busy = false;
+    if (history.state && history.state.cs) {
+      history.back();
+    } else if (slugFromHash()) {
+      history.replaceState(null, '', location.pathname + location.search);
     }
   }
-});
+
+  function openCaseStudy(slug, { push = true, origin = null } = {}) {
+    const project = findProject(slug);
+    if (!project || busy || !dlg) return;
+    if (dlg.open) { switchCaseStudy(slug, push); return; }
+
+    current = slug;
+    body.replaceChildren(buildCaseStudy(project));
+    if (push) history.pushState({ cs: slug }, '', `#work/${slug}`);
+    dlg.showModal();
+    dlg.scrollTop = 0;
+    attachDialogBender();
+    if (!motionOK()) return;
+
+    busy = true;
+    const from = visibleRect(origin) || fallbackRect();
+    gsap.timeline({ onComplete: () => { busy = false; gsap.set(dlg, { clearProps: 'clipPath' }); } })
+      .fromTo(dlg, { clipPath: insetFrom(from) }, { clipPath: FULL, duration: 0.85, ease: EASE })
+      .to(main, { y: -48, opacity: 0.55, duration: 0.85, ease: EASE }, 0)
+      .from($$('[data-rise]', body), { y: 28, opacity: 0, duration: 0.7, stagger: 0.06, ease: EASE_OUT, clearProps: 'opacity,transform' }, 0.5);
+  }
+
+  function closeCaseStudy() {
+    if (!dlg || !dlg.open || busy) return;
+    const finish = () => { dlg.close(); };
+    if (!motionOK()) { finish(); return; }
+
+    busy = true;
+    const mainY = Number(gsap.getProperty(main, 'y')) || 0;
+    const to = visibleRect(cardFor(current), -mainY) || fallbackRect();
+    gsap.timeline({ onComplete: finish })
+      .to(body, { opacity: 0, duration: 0.2, ease: 'power1.out' })
+      .fromTo(dlg, { clipPath: FULL }, { clipPath: insetFrom(to), duration: 0.7, ease: EASE }, 0.05)
+      .to(main, { y: 0, opacity: 1, duration: 0.7, ease: EASE }, 0.05);
+  }
+
+  function switchCaseStudy(slug, push) {
+    const project = findProject(slug);
+    if (!project || slug === current || busy) return;
+    current = slug;
+    if (push) history.replaceState({ cs: slug }, '', `#work/${slug}`);
+    const swap = () => { body.replaceChildren(buildCaseStudy(project)); dlg.scrollTop = 0; };
+    if (!motionOK()) { swap(); return; }
+    busy = true;
+    gsap.timeline({ onComplete: () => { busy = false; } })
+      .to(body, { opacity: 0, y: -12, duration: 0.25, ease: 'power2.in' })
+      .add(swap)
+      .fromTo(body, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: EASE_OUT, clearProps: 'opacity,transform' });
+  }
+
+  if (dlg) {
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); closeCaseStudy(); });
+    dlg.addEventListener('close', resetAfterClose);
+    $('.cs__close', dlg).addEventListener('click', closeCaseStudy);
+    body.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-goto]');
+      if (btn) switchCaseStudy(btn.dataset.goto, true);
+    });
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-open]');
+      if (!trigger || !findProject(trigger.dataset.open)) return;
+      e.preventDefault();
+      openCaseStudy(trigger.dataset.open, { origin: trigger });
+    });
+
+    addEventListener('popstate', () => {
+      const slug = slugFromHash();
+      if (slug && findProject(slug)) {
+        if (dlg.open) switchCaseStudy(slug, false);
+        else openCaseStudy(slug, { push: false, origin: cardFor(slug) });
+      } else if (dlg.open) {
+        closeCaseStudy();
+      }
+    });
+  }
+
+  /* ---------- Boot ---------- */
+  if (motionOK()) {
+    runIntro();
+    initDiagonalHeads();
+    initStack();
+    initScribbles();
+    initDrift();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ST.refresh());
+  } else {
+    root.classList.remove('intro-pending');
+  }
+
+  const deepLink = slugFromHash();
+  if (deepLink && findProject(deepLink)) openCaseStudy(deepLink, { push: false, origin: cardFor(deepLink) });
+})();
