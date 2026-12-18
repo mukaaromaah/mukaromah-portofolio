@@ -393,6 +393,7 @@ p.slot-text, .slot-block { display: block; padding: 14px 16px; line-height: 1.6;
 .bend-strip.is-static { overflow-x: auto; scrollbar-width: thin; }
 .bend-strip__track {
   display: flex;
+  align-items: center;
   gap: 0;
   width: max-content;
   padding-inline: var(--gutter);
@@ -409,6 +410,8 @@ p.slot-text, .slot-block { display: block; padding: 14px 16px; line-height: 1.6;
   will-change: transform;
 }
 .bend-strip .bend-item { margin-right: clamp(14px, 1.6vw, 24px); }
+.bend-strip .bend-item.slot--landscape { width: clamp(280px, 29vw, 420px); }
+.bend-strip .bend-item.slot--wide { width: clamp(300px, 31vw, 440px); }
 .bend-item:nth-child(even) { margin-top: 48px; }
 .bend-strip.is-marquee .bend-item:nth-child(even) { margin-top: 0; }
 .bend-strip.is-marquee .bend-item.is-offset { margin-top: 48px; }

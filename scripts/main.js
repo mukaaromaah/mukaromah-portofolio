@@ -224,25 +224,26 @@
       const originals = [...track.children];
       if (!originals.length) return;
 
-      originals.forEach((item, idx) => {
-        if (idx % 2 === 1) item.classList.add('is-offset');
-      });
-
-      const makeCloneSet = () => originals.map((item) => {
-        const clone = item.cloneNode(true);
+      const cloneNode = (node) => {
+        const clone = node.cloneNode(true);
         clone.setAttribute('aria-hidden', 'true');
         return clone;
+      };
+
+      // If item count is odd, double the base unit before half-wrapping so stagger alternates with zero seam jump.
+      if (originals.length % 2 === 1) {
+        track.append(...originals.map(cloneNode));
+      }
+
+      [...track.children].forEach((item, idx) => {
+        item.classList.toggle('is-offset', idx % 2 === 1);
       });
 
-      // Keep at least two full identical halves (2^k sets) so xPercent: -50 wraps with zero seam
-      track.append(...makeCloneSet());
+      const unit = [...track.children];
+      track.append(...unit.map(cloneNode));
       while (track.scrollWidth < innerWidth * 2.2) {
         const current = [...track.children];
-        track.append(...current.map((n) => {
-          const clone = n.cloneNode(true);
-          clone.setAttribute('aria-hidden', 'true');
-          return clone;
-        }));
+        track.append(...current.map(cloneNode));
       }
 
       strip.classList.add('is-marquee');

@@ -94,7 +94,8 @@ window.PROJECTS = [
         href: 'https://doi.org/10.1109/ISMEE68179.2025.11473224',
       },
     ],
-    cover: null,
+    cover: 'assets/projects/ismee-presentation-1.jpg',
+    coverRatio: 'slot--card',
     sections: [
       {
         heading: 'System design',
@@ -106,7 +107,19 @@ window.PROJECTS = [
       },
     ],
     stack: ['ESP32', 'MQ-4', 'MH-Z19B', 'MQ-135', 'PMS5003', 'HTU21D', 'Firebase', 'IDW Interpolation'],
-    gallery: [null, null, null],
+    gallery: [
+      {
+        src: 'assets/projects/ismee-presentation-2.jpg',
+        alt: 'Mukaromah explaining the autonomous sampling and Firebase/SD logging workflow at The 5th ISMEE 2025',
+        ratio: 'slot--landscape',
+      },
+      {
+        src: 'assets/projects/ismee-presentation-1.jpg',
+        alt: 'Presenting multi-sensor methane and air quality monitoring research at The 5th ISMEE 2025',
+        ratio: 'slot--landscape',
+      },
+      null,
+    ],
   },
   {
     slug: 'pest-detection',
